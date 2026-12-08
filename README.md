@@ -52,15 +52,13 @@ Detalhes e decisões em [docs/arquitetura.md](docs/arquitetura.md).
 ```bash
 pip install -r requirements.txt
 
-# 1. Pipeline — lê a amostra anonimizada e gera CSV + KPIs + SQLite
-python3 src/pipeline.py \
-  --input data/sample/raw_amostra_anonimizada.txt \
-  --output-dir data/sample/output_amostra
+# 1. Pipeline — lê a amostra anonimizada (entrada padrão) e gera
+#    CSV + KPIs + SQLite em data/processed/ (pasta ignorada pelo git)
+python3 src/pipeline.py
 
-# 2. Modelagem dimensional
-python3 src/modelagem.py \
-  --input data/sample/os_limpo_amostra.csv \
-  --db data/sample/modelo_amostra.db
+# 2. Modelagem dimensional — lê data/processed/os_limpo.csv e gera
+#    data/processed/modelo.db (também local, nunca versionado)
+python3 src/modelagem.py
 
 # 3. Testes de qualidade
 python3 tests/test_pipeline.py
@@ -70,9 +68,12 @@ python3 tests/test_pipeline.py
 # python3 src/pipeline.py --input data/raw/seu_arquivo.txt
 ```
 
-Os arquivos em `data/sample/` já estão prontos para conferir sem rodar
-nada: `kpis_amostra.json`, `os_limpo_amostra.csv` e
-`os_categorias_amostra.csv`.
+A saída do passo 1 vai para `data/processed/` (não versionada) e
+é separada dos arquivos commitados em `data/sample/`, que já estão
+prontos para conferir sem rodar nada: `kpis_amostra.json`,
+`os_limpo_amostra.csv` e `os_categorias_amostra.csv`. Os testes
+conferem os arquivos da amostra; se você rodou o passo 1, eles
+também conferem se o `kpis.json` gerado bate com o da amostra.
 
 ## Estrutura de pastas
 
@@ -92,8 +93,7 @@ nada: `kpis_amostra.json`, `os_limpo_amostra.csv` e
 │       ├── raw_amostra_anonimizada.txt
 │       ├── os_limpo_amostra.csv
 │       ├── os_categorias_amostra.csv
-│       ├── kpis_amostra.json
-│       └── modelo_amostra.db
+│       └── kpis_amostra.json
 ├── docs/
 │   ├── arquitetura.md
 │   ├── dicionario-dados.md
@@ -108,6 +108,9 @@ nada: `kpis_amostra.json`, `os_limpo_amostra.csv` e
 └── tests/
     └── test_pipeline.py
 ```
+
+> Bancos `.db` são gerados localmente e nunca versionados
+> (ver `.gitignore`): o passo 2 gera `data/processed/modelo.db`.
 
 ## Dicionário resumido
 
@@ -159,6 +162,18 @@ a amostra anonimizada de novembro, sem precisar de upload:
   93,7%
 - As 140 OS sem ativo aparecem como **"Sem ativo"**, fora dos
   rankings de ativos críticos, mas contadas nos totais
+
+**Atenção — o dashboard conta horas por técnico diferente do
+pipeline:** o dashboard dá as horas inteiras da OS a cada técnico
+listado nela; o pipeline e a modelagem dão tudo ao primeiro
+responsável. Por isso a soma das horas por técnico no dashboard é
+1313,08h, 28% acima das 1025,79h reais apontadas. O Tecnico_02
+coincide nos dois (172,07h / 105 OS) porque ele é sempre o primeiro
+quando aparece. Detalhes em [docs/arquitetura.md](docs/arquitetura.md),
+limitação 2. A taxa emergencial do Relatório Geral é 12,0% das
+horas concluídas (121,23h emergenciais de 1009,27h) e o MTTR geral
+é 97,0 min (121,23h / 75 OS emergenciais concluídas) — cada OS
+conta uma só vez, mesmo quando tem Mecânica e Elétrica juntas.
 
 O botão **CARREGAR EXCEL** continua funcionando: dá para subir um
 `.xlsx` com as mesmas colunas e ver os KPIs dele. Só a amostra

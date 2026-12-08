@@ -2,9 +2,9 @@
 Modelagem dimensional — Manutenção / Tractian (Aula 2)
 
 O que este script faz, em português simples:
-  Lê o CSV limpo (os_limpo.csv) e transforma em 5 tabelas no SQLite.
+  Lê o CSV limpo (os_limpo.csv) e transforma em 6 tabelas no SQLite.
 
-Por que 5 tabelas e não uma só?
+Por que 6 tabelas e não uma só?
   Porque cada coisa tem o seu lugar. Assim a pergunta fica fácil
   e o dado não se repete sem necessidade.
 
@@ -14,6 +14,8 @@ Por que 5 tabelas e não uma só?
   dim_tempo      = a lista de datas (uma linha por dia)
   fct_ordem_servico = os fatos: uma linha por OS, com os números
     (horas estimadas, horas apontadas) e as chaves que ligam às dims.
+  ponte_os_categoria = a ponte OS × categoria (uma linha por OS e
+    categoria, porque uma OS pode ter várias categorias).
 
 Chave primária (PK): identifica a linha. Ex: ID da OS.
 Chave estrangeira (FK): aponta para outra tabela. Ex: ativo_id
@@ -21,7 +23,7 @@ Chave estrangeira (FK): aponta para outra tabela. Ex: ativo_id
 
 Como rodar:
     python3 src/modelagem.py
-    python3 src/modelagem.py --input data/sample/os_limpo_amostra.csv --db data/sample/modelo_amostra.db
+    python3 src/modelagem.py --input data/sample/os_limpo_amostra.csv --db data/processed/modelo.db
 
 Depois de rodar, o script imprime 3 consultas SQL de exemplo.
 """

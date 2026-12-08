@@ -156,7 +156,7 @@ def main() -> None:
         "linhas_lidas": int(linhas_antes),
         "linhas_apos_dedup": int(len(df)),
         "ids_duplicados_removidos": int(duplicados),
-        "datas_invalidas": int(df["data_vencimento"].isna().sum()),
+        "datas_ausentes": int(df["data_vencimento"].isna().sum()),
         "sem_responsavel": int((df["Responsáveis"] == "").sum()),
         "sem_categoria": int((df["Categoria"] == "").sum()),
         # "-" em horas não é zero de verdade, é hora ausente. O total
@@ -189,10 +189,17 @@ def main() -> None:
         "horas_apontadas_total": round(float(df["horas_apontadas"].sum()), 2),
         "horas_por_local": df.groupby("Local")["horas_apontadas"].sum().round(2).to_dict(),
         "os_por_categoria_principal": df["categoria_principal"].value_counts().head(10).to_dict(),
-        "os_por_responsavel": df[df["Responsáveis"] != ""]["Responsáveis"]
-        .value_counts()
-        .head(10)
-        .to_dict(),
+        # os_por_responsavel: conta POR TÉCNICO, não pela string exata.
+        # Uma OS com "Tecnico_02, Tecnico_04" conta 1 vez para cada um
+        # (explode por vírgula). Antes contava a string inteira: com
+        # ela, "Tecnico_02" sozinho tinha 88, mas ele aparece em 105 OS.
+        # Atenção: isto NÃO é a mesma contagem da modelagem — lá o
+        # tecnico_id da fct é só o PRIMEIRO responsável (ver
+        # docs/arquitetura.md, decisão 8 e limitação 2).
+        "os_por_responsavel": (
+            df[df["Responsáveis"] != ""]["Responsáveis"]
+            .str.split(",").explode().str.strip()
+        ).value_counts().head(10).to_dict(),
         "os_por_ativo": df["Ativo"].value_counts().head(10).to_dict(),
         "validacao": problemas,
     }
@@ -232,7 +239,7 @@ def main() -> None:
     print(f"      OK: os_categorias.csv ({len(df_cat)} linhas)")
     print(f"      OK: kpis.json")
     print(f"      OK: manutencao.db (tabelas fct_ordem_servico, fct_os_categoria)")
-    print("\nPronto. Para conferir: cat data/processed/kpis.json")
+    print(f"\nPronto. Para conferir: cat {output_dir / 'kpis.json'}")
 
 
 if __name__ == "__main__":

@@ -15,8 +15,12 @@ Exemplos usam a amostra anonimizada (`Tecnico_01`, etc.).
   `src/pipeline.py` (versão de produção).
 - **Exercício:** rode `python3 src/pipeline_estudo.py` e confira os 4
   números: 546 OS, 446 concluídas (81,7%), 357,02h estimadas, 1025,79h
-  apontadas. Depois abra `data/processed/os_limpo.csv` e ache uma OS
-  com 2 categorias. Veja como ela aparece em `os_categorias.csv`.
+  apontadas. Depois abra `data/processed_estudo/os_limpo.csv` e ache
+  uma OS com 2 categorias. Veja como ela aparece em
+  `os_categorias.csv`. A saída da versão de estudo vai para
+  `data/processed_estudo/` — separada da produção
+  (`data/processed/`) de propósito, porque o `kpis.json` de estudo
+  é menor (6 chaves, sem a validação) e não pode apagar o da produção.
 - **Aprendeu se:** conseguir explicar, sem olhar, por que hora vira
   decimal e por que categoria precisa de tabela explodida.
 
@@ -29,8 +33,9 @@ Exemplos usam a amostra anonimizada (`Tecnico_01`, etc.).
 - **Código:** `src/modelagem.py`.
 - **Exercício:** rode `python3 src/modelagem.py` e responda em SQL:
   qual ativo tem mais OS? Quantas horas o `Tecnico_01` apontou?
-  (Respostas no fim da Aula 2.)
-- **Aprendeu se:** conseguir desenhar, num papel, as 5 tabelas e as
+  (Respostas no fim da Aula 2 — o Tecnico_01 tem 6 OS e 5,5h,
+  como primeiro responsável.)
+- **Aprendeu se:** conseguir desenhar, num papel, as 6 tabelas e as
   setas entre elas, e explicar o que é a tabela ponte.
 
 ## Aula 3 — Testes de qualidade de dados
@@ -40,9 +45,15 @@ Exemplos usam a amostra anonimizada (`Tecnico_01`, etc.).
 - **Ler:** `tests/test_pipeline.py` (os comentários explicam cada teste).
 - **Código:** `tests/test_pipeline.py`.
 - **Exercício:** rode `python3 tests/test_pipeline.py` (tem que passar
-  tudo). Depois quebre uma coisa de propósito: mude um ID no CSV da
-  amostra para repetir outro ID e rode de novo. Veja o teste falhar.
-  Desfaça a mudança.
+  tudo). Depois quebre uma coisa de propósito, numa CÓPIA — nunca no
+  arquivo commitado: `cp data/sample/os_limpo_amostra.csv /tmp/teste.csv`,
+  abra `/tmp/teste.csv` e mude um ID para repetir outro ID. Depois
+  confira na cópia a mesma checagem que o teste 2 faz:
+  `python3 -c "import csv; ids=[l['ID'] for l in csv.DictReader(open('/tmp/teste.csv'))]; print('total:', len(ids), '| únicos:', len(set(ids)))"`
+  — vai mostrar total maior que únicos, ou seja, duplicata. O arquivo
+  commitado `data/sample/os_limpo_amostra.csv` não foi tocado: ele é
+  a amostra versionada, e editá-lo sujaria o repositório. Apague a
+  cópia no fim: `rm /tmp/teste.csv`.
 - **Aprendeu se:** conseguir criar um teste novo sozinho, por exemplo:
   "nenhuma OS concluída pode ter 0 horas apontadas" — e dizer se ele
   passa ou falha na amostra, e por quê.

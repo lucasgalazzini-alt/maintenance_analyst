@@ -54,26 +54,28 @@ Details and decisions in [docs/arquitetura.md](docs/arquitetura.md)
 ```bash
 pip install -r requirements.txt
 
-# 1. Pipeline — reads the anonymized sample, writes CSV + KPIs + SQLite
-python3 src/pipeline.py \
-  --input data/sample/raw_amostra_anonimizada.txt \
-  --output-dir data/sample/output_amostra
+# 1. Pipeline — reads the anonymized sample (the default input) and
+#    writes CSV + KPIs + SQLite to data/processed/ (git-ignored)
+python3 src/pipeline.py
 
-# 2. Dimensional model
-python3 src/modelagem.py \
-  --input data/sample/os_limpo_amostra.csv \
-  --db data/sample/modelo_amostra.db
+# 2. Dimensional model — reads data/processed/os_limpo.csv and writes
+#    data/processed/modelo.db (also local, never versioned)
+python3 src/modelagem.py
 
 # 3. Data quality tests
 python3 tests/test_pipeline.py
 
-# To run with the real file (not versioned), without --input:
-# python3 src/pipeline.py
+# To run with your real file (not versioned), put it in data/raw/
+# and pass --input (without --input it runs the anonymized sample):
+# python3 src/pipeline.py --input data/raw/your_file.txt
 ```
 
-The files in `data/sample/` are ready to inspect without running
-anything: `kpis_amostra.json`, `os_limpo_amostra.csv` and
-`os_categorias_amostra.csv`.
+The output of step 1 goes to `data/processed/` (not versioned) and
+is separate from the committed files in `data/sample/`, which are
+ready to inspect without running anything: `kpis_amostra.json`,
+`os_limpo_amostra.csv` and `os_categorias_amostra.csv`. The tests
+check the sample files; if you ran step 1, they also check that the
+generated `kpis.json` matches the sample.
 
 ## Project structure
 
@@ -90,6 +92,10 @@ anything: `kpis_amostra.json`, `os_limpo_amostra.csv` and
 │   ├── raw/        # real Tractian file — NOT versioned
 │   ├── processed/  # pipeline output with real data — NOT versioned
 │   └── sample/     # anonymized sample — versioned
+│       ├── raw_amostra_anonimizada.txt
+│       ├── os_limpo_amostra.csv
+│       ├── os_categorias_amostra.csv
+│       └── kpis_amostra.json
 ├── docs/
 │   ├── arquitetura.md
 │   ├── dicionario-dados.md
@@ -104,6 +110,9 @@ anything: `kpis_amostra.json`, `os_limpo_amostra.csv` and
 └── tests/
     └── test_pipeline.py
 ```
+
+> `.db` files are generated locally and never versioned
+> (see `.gitignore`): step 2 writes `data/processed/modelo.db`.
 
 ## Short data dictionary
 
@@ -155,6 +164,20 @@ loaded with the anonymized November sample, no upload needed:
 - Freezing Tunnel: MTBF 76.1 h, availability 93.7%
 - The 140 work orders without an asset are shown as **"Sem ativo"**,
   outside the critical-asset rankings, but counted in the totals
+
+**Note — the dashboard counts technician hours differently from
+the pipeline:** the dashboard gives the full hours of a work order
+to every technician listed on it; the pipeline and the dimensional
+model give everything to the first technician. That is why the
+dashboard's per-technician hours add up to 1313.08h, 28% above the
+real 1025.79h recorded. Tecnico_02 matches in both (172.07h / 105
+work orders) because he is always the first technician when he
+appears. Details in [docs/arquitetura.md](docs/arquitetura.md)
+(in Portuguese), limitation 2. The emergency rate in the General
+Report is 12.0% of completed hours (121.23h emergency out of
+1009.27h) and the overall MTTR is 97.0 min (121.23h / 75 completed
+emergency work orders) — each work order counts once, even when it
+has both Mechanical and Electrical emergency work.
 
 The **CARREGAR EXCEL** (upload Excel) button still works: you can
 upload a `.xlsx` with the same columns and see its KPIs. Only the

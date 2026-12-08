@@ -36,8 +36,9 @@ O export do Tractian vem assim:
 
 - Lê tudo como texto (`dtype=str`) primeiro, para não perder informação
   antes de limpar.
-- Valida as colunas obrigatórias — as mesmas que o seu dashboard exige:
-  Ativo, Categoria, Status, Total de Horas Apontadas e Responsáveis.
+- Valida as 10 colunas obrigatórias — incluindo as 5 que o seu
+  dashboard exige: Ativo, Categoria, Status, Total de Horas
+  Apontadas e Responsáveis.
 - Converte ID para número e remove duplicatas por ID.
   ID é a chave da ordem de serviço: uma OS, um ID.
 - Converte horas com a função `horas_para_decimal()`.

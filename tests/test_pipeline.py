@@ -16,6 +16,11 @@ O que cada teste verifica (tudo na AMOSTRA anonimizada, v1.1):
   6. amostra anonimizada: Responsáveis só Tecnico_NN ou vazio, sem nome da empresa
   6b. arquivo bruto com 546 linhas e sem nomes reais
   7. tabela explodida com 646 linhas (99 OS com mais de uma categoria)
+  8. contagem por técnico: Tecnico_02 aparece em 105 OS (não 88, que
+     era a contagem da string exata "Tecnico_02" sozinho)
+  9. (se data/processed/kpis.json existir) os totais gerados agora
+     batem com os da amostra commitada — o passo 1 do README gera
+     os mesmos números que os testes conferem
 
 Se um teste falhar, o script mostra qual e para com erro.
 Se todos passarem, mostra "TODOS OS TESTES PASSARAM".
@@ -50,8 +55,10 @@ def main():
     print(f"  CSV: {SAMPLE_CSV}")
 
     if not SAMPLE_CSV.exists():
-        print("ERRO: rode primeiro o pipeline na amostra:")
-        print("  python3 src/pipeline.py --input data/sample/raw_amostra_anonimizada.txt --output-dir data/sample/output_amostra")
+        print("ERRO: o arquivo da amostra não foi encontrado:")
+        print(f"  {SAMPLE_CSV}")
+        print("Ele é versionado — restaure com:")
+        print("  git checkout -- data/sample/os_limpo_amostra.csv")
         sys.exit(1)
 
     with open(SAMPLE_CSV, encoding="utf-8") as f:
@@ -76,8 +83,8 @@ def main():
     datas_ausentes = [l["ID"] for l in linhas if not l["data_vencimento"].strip()]
     testar("117 OS sem data de vencimento ('-')", len(datas_ausentes) == 117,
            f"encontrado: {len(datas_ausentes)}")
-    testar("validação conta 117 datas inválidas", validacao["datas_invalidas"] == 117,
-           f"encontrado: {validacao['datas_invalidas']}")
+    testar("validação conta 117 datas ausentes", validacao["datas_ausentes"] == 117,
+           f"encontrado: {validacao['datas_ausentes']}")
 
     # 4. Horas >= 0
     horas_negativas = [
@@ -149,6 +156,33 @@ def main():
         linhas_cat = list(csv.DictReader(f))
     testar("tabela explodida tem 646 linhas", len(linhas_cat) == 646,
            f"encontrado: {len(linhas_cat)}")
+
+    # 8. Contagem por técnico (A1): os_por_responsavel explode os
+    #    responsáveis por vírgula. Tecnico_02 aparece em 105 OS —
+    #    a contagem antiga, pela string exata, dava 88 (só as OS em
+    #    que ele era o único responsável).
+    testar("Tecnico_02 em 105 OS (contagem por técnico)",
+           kpis["os_por_responsavel"].get("Tecnico_02") == 105,
+           f"encontrado: {kpis['os_por_responsavel'].get('Tecnico_02')}")
+    testar("soma de horas do CSV = 1025,79h",
+           round(sum(float(l["horas_apontadas"]) for l in linhas), 2) == 1025.79,
+           f"encontrado: {round(sum(float(l['horas_apontadas']) for l in linhas), 2)}")
+
+    # 9. Se o passo 1 do README já foi rodado, o kpis.json gerado em
+    #    data/processed/ tem que bater com o da amostra commitada.
+    #    (Se ainda não rodou, este teste é pulado — não falha.)
+    kpis_gerado = PROJECT_ROOT / "data" / "processed" / "kpis.json"
+    if kpis_gerado.exists():
+        with open(kpis_gerado, encoding="utf-8") as f:
+            kg = json.load(f)
+        testar("kpis.json gerado bate com a amostra (total de OS)",
+               kg["periodo"]["total_os"] == kpis["periodo"]["total_os"],
+               f"gerado: {kg['periodo']['total_os']}, amostra: {kpis['periodo']['total_os']}")
+        testar("kpis.json gerado bate com a amostra (horas apontadas)",
+               kg["horas_apontadas_total"] == kpis["horas_apontadas_total"],
+               f"gerado: {kg['horas_apontadas_total']}, amostra: {kpis['horas_apontadas_total']}")
+    else:
+        print("  [SKIP] kpis.json gerado ainda não existe — rode o passo 1 do README")
 
     print()
     if FALHAS:

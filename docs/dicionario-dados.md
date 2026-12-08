@@ -52,7 +52,7 @@ Na amostra: 546 OS viram 646 linhas — 99 OS têm mais de uma categoria
 |---|---|
 | Linhas lidas | 546 |
 | IDs duplicados removidos | 0 |
-| Datas inválidas (OS sem vencimento, `-`) | 117 |
+| Datas ausentes (OS sem vencimento, `-`) | 117 |
 | Sem responsável | 36 |
 | Sem categoria | 0 |
 | Sem horas estimadas (`-`) | 373 |
@@ -65,7 +65,7 @@ Não estão no arquivo do Tractian e não entram neste pipeline (ainda):
 
 | Item | Valor padrão no dashboard | Observação |
 |---|---|---|
-| Horas do período | 95 h | Digitado na tela; base para MTBF/MTTR/disponibilidade. |
+| Horas do período | 406 h | Digitado na tela; base para MTBF/MTTR/disponibilidade. 21 dias úteis de novembro × 19h20 (05:00–00:20). |
 | Meta de disponibilidade | 95% | Digitada na tela. |
 
 Documentar esses dois valores é um próximo passo: sem eles, MTBF e

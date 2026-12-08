@@ -33,7 +33,10 @@ e uma ficha dizendo qual ferramenta foi usada em qual peça.
 
 O `JOIN` no SQL é só seguir essa seta: junta a fct com a dim pelo id.
 
-## 3. As 5 tabelas (com exemplos reais da amostra)
+## 3. As 6 tabelas (com exemplos reais da amostra)
+
+São 6 tabelas no total: as 5 abaixo mais a tabela ponte
+`ponte_os_categoria`, explicada na seção 4.
 
 ### dim_ativo — 91 linhas
 Uma linha por ativo. Colunas: `id`, `ativo`, `local`.
@@ -41,20 +44,29 @@ Exemplo: `id 91 | Túnel de Congelamento Hambúrguer | Manipulação`
 (43 OS na amostra — o maior ativo de verdade).
 Outro: `id 41 | Envelopadora 01 - Ilapak | Embalagem Primária`
 (20 OS).
-Atenção: `id 1 | - | Manipulação` tem 140 OS. `-` é o ativo não
+Atenção: `id 1 | - | Embalagem Primária` tem 140 OS. `-` é o ativo não
 informado no Tractian — o pipeline não inventa ativo, e `-` vira
 uma linha da dim como qualquer outro valor. Por isso o "top 1" das
 consultas é `-`, e o top de verdade começa no Túnel.
 O `local` é o mais comum daquele ativo, porque um ativo quase
-sempre fica no mesmo lugar.
+sempre fica no mesmo lugar. No caso do `-`, há um empate triplo
+(20 OS em "Embalagem Primária", 20 em "Embalagem Primária e
+Secundária" e 20 em "Manipulação, Embalagem Primária e Secundária"),
+e o valor guardado é o primeiro em ordem alfabética — ou seja, é
+arbitrário, não é uma regra de negócio.
 
 ### dim_tecnico — 20 linhas
 Uma linha por técnico. Colunas: `id`, `tecnico`.
 Exemplo: `id 1 | Tecnico_01`, `id 2 | Tecnico_02`.
 O código vem da ordem alfabética dos nomes (na v1.1; na v1.0 era
 por frequência). `Tecnico_02` é o nome que mais aparece como
-responsável individual (105 ocorrências, contando OS com mais
-de um responsável).
+responsável: 105 OS como primeiro responsável — e também 105 em
+qualquer posição, porque ele é sempre o primeiro quando aparece.
+Cuidado com as três contagens, que são diferentes: 88 é quantas OS
+têm `Responsáveis` igual a só "Tecnico_02" (ele sozinho); 105 é
+quantas têm ele como primeiro responsável; 105 é quantas têm ele
+em qualquer posição. No `kpis.json`, `os_por_responsavel` conta
+por técnico (qualquer posição); na fct, `tecnico_id` é só o primeiro.
 Atenção: são 20 códigos porque o campo Responsáveis tem 20 nomes
 diferentes — incluindo 2 rótulos de equipe, que receberam código
 igual aos demais para não vazar o nome da equipe.
@@ -107,7 +119,7 @@ Linha por linha, em resumo (o código tem comentário em cada parte):
 4. `dim_categoria`: mesmo processo com Categoria — 22 linhas.
 5. `dim_tempo`: pega as datas únicas, ordena e cria `id` de 1 a 33,
    com ano, mês e dia separados.
-6. Cria os mapas nome → id (dicionários). Ex: `{"Envelopadora 01…": 33}`.
+6. Cria os mapas nome → id (dicionários). Ex: `{"Envelopadora 01…": 41}`.
 7. Monta a `fct`: para cada OS, troca o nome do ativo pelo `ativo_id`,
    o nome do técnico pelo `tecnico_id` e a data pelo `data_id`.
 8. `tecnico_id` usa o **primeiro** responsável da lista. É uma
@@ -129,6 +141,8 @@ Junta fct com dim_tecnico, soma `horas_apontadas` por técnico.
 Resposta (top 3): Tecnico_02 (105 OS, 172,07h), Tecnico_14 (58 OS,
 156,61h), Tecnico_07 (60 OS, 142,03h).
 Lembrete: horas atribuídas ao primeiro responsável (ver item 8 acima).
+E o Tecnico_01, que a Aula 2 pergunta no exercício: 6 OS, 5,5h
+(como primeiro responsável).
 
 **3) OS por status**
 Agrupa a fct por status e calcula a porcentagem.
@@ -140,7 +154,7 @@ Em Espera 2 (0,4%), Em Progresso 5 (0,9%).
 - `tecnico_id` é o primeiro responsável: horas por técnico são
   aproximadas quando a OS tem mais de um técnico.
 - O modelo ainda não calcula MTBF, MTTR e disponibilidade — eles
-  precisam das horas do período (95 h no dashboard) e da regra
+  precisam das horas do período (406 h no dashboard) e da regra
   "só emergencial conta", que não estão no arquivo.
 - `dim_ativo.local` é o local mais comum, não uma regra de negócio:
   se um ativo mudar de setor, o histórico fica com o local novo.

@@ -49,16 +49,16 @@
     "Emergencial Elétrica": 28
   },
   "os_por_responsavel": {
-    "Tecnico_02": 88,
-    "Tecnico_09": 62,
-    "Tecnico_07": 60,
-    "Tecnico_14": 55,
-    "Tecnico_04": 45,
-    "Tecnico_20": 38,
-    "Tecnico_08": 21,
-    "Tecnico_19": 12,
-    "Tecnico_10": 12,
-    "Tecnico_11": 10
+    "Tecnico_02": 105,
+    "Tecnico_04": 73,
+    "Tecnico_09": 66,
+    "Tecnico_07": 65,
+    "Tecnico_14": 58,
+    "Tecnico_20": 48,
+    "Tecnico_08": 34,
+    "Tecnico_15": 21,
+    "Tecnico_12": 21,
+    "Tecnico_19": 19
   },
   "os_por_ativo": {
     "-": 140,
@@ -76,7 +76,7 @@
     "linhas_lidas": 546,
     "linhas_apos_dedup": 546,
     "ids_duplicados_removidos": 0,
-    "datas_invalidas": 117,
+    "datas_ausentes": 117,
     "sem_responsavel": 36,
     "sem_categoria": 0,
     "sem_horas_estimadas": 373,

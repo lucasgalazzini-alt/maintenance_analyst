@@ -28,13 +28,19 @@ Porque é assim que o Tractian exporta. Ler como UTF-8/CSV quebra os
 acentos e mistura as colunas. O pipeline diz `encoding="utf-16"` e
 `sep="\t"` para não depender de adivinhação. Se o Tractian mudar o
 formato, o pipeline falha com erro claro na validação de colunas —
-isso é melhor do que gerar KPI errado em silêncio.
+isso é melhor do que gerar KPI errado em silêncio. Mas atenção:
+isso só vale para mudança de *nome de coluna*. Se o Tractian mudar
+o *formato de um valor* (por exemplo, a data), o pipeline NÃO falha:
+a data vira silenciosamente dado ausente e aparece na validação
+como `datas_ausentes` (a contagem cresce), sem erro nenhum. Foi
+o que aconteceu na v1.1: o formato da data mudou e, sem a correção
+para aceitar os dois formatos, as 429 datas válidas virariam ausentes.
 
 Na v1.1 o Tractian mudou o formato da data: antes `DD/MM/AAAA`,
 agora `AAAA-MM-DD HH:MM`. O pipeline aceita os dois formatos
 (tenta o antigo primeiro e, para o que sobrar, o novo) e descarta
 a hora. Sem essa correção, as 429 datas válidas da amostra nova
-virariam "inválidas".
+virariam ausentes (e a validação mostraria 429 datas ausentes a mais).
 
 ### 2. Por que ID é a chave?
 ID é o único campo que identifica uma OS sem ambiguidade. Título,
@@ -101,7 +107,22 @@ e está registrada como limitação, não escondida.
    novembro, na v2.0 — era 95 h na amostra de 1 a 7 de novembro) e
    da regra "só paradas emergenciais contam para disponibilidade".
    Esses dois parâmetros são digitados na tela e não estão no arquivo.
-2. **Horas por técnico são aproximadas** (ver decisão 8).
+2. **Horas por técnico são aproximadas** (ver decisão 8) — e o
+   dashboard conta diferente do pipeline. O pipeline e a modelagem
+   dão as horas inteiras da OS ao PRIMEIRO responsável (`tecnico_id`
+   na fct). O dashboard dá as horas inteiras a CADA técnico listado
+   na OS. Por isso a soma das horas por técnico no dashboard é
+   1313,08h, 28% acima das 1025,79h reais apontadas — a mesma hora
+   é contada mais de uma vez quando a OS tem mais de um técnico.
+   Exemplos na amostra: Tecnico_04 tem 70,00h no pipeline (47 OS
+   como primeiro responsável) e 152,58h no dashboard (73 OS em
+   qualquer posição); Tecnico_08 tem 50,07h no pipeline e 108,07h
+   no dashboard. O Tecnico_02 coincide nos dois (172,07h / 105 OS)
+   porque ele é sempre o primeiro responsável quando aparece.
+   Já o `kpis.json` (`os_por_responsavel`) conta por técnico — uma
+   OS com 2 técnicos conta 1 vez para cada um — e não é a mesma
+   contagem do `tecnico_id` da fct. A divisão correta de horas por
+   técnico (ponte OS × técnico) continua sendo um próximo passo.
 3. **Sem orquestração:** o pipeline roda manualmente. Não há
    agendamento nem log de execução versionado.
 4. **Sem teste de schema do dashboard:** o pipeline valida as colunas

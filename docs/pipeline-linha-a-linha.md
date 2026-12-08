@@ -14,7 +14,7 @@ Isso se chama **ETL**: Extract, Transform, Load.
 
 ---
 
-## Bloco 0 — Imports e caminhos (linhas 1 a 8)
+## Bloco 0 — Imports e caminhos (Passos 1 a 8)
 
 **O que é:** preparar as ferramentas e dizer onde estão os arquivos.
 
@@ -23,15 +23,22 @@ Isso se chama **ETL**: Extract, Transform, Load.
 - `from pathlib import Path` — para montar caminhos de pasta sem errar.
 - `PASTA_PROJETO = Path(__file__).resolve().parent.parent` — acha a pasta
   do projeto a partir deste arquivo, sem depender de onde você rodou.
-- `ARQUIVO_ENTRADA` — o `.txt` original do Tractian, em `data/raw/`.
-- `PASTA_SAIDA` — `data/processed/`, onde vai o resultado limpo.
-- `COLUNAS_OBRIGATORIAS` — lista do que não pode faltar. É a mesma
-  lista que o seu dashboard exige.
+- `ARQUIVO_ENTRADA` — o `.txt` original do Tractian, na versão pública
+  em `data/sample/raw_amostra_anonimizada.txt` (a amostra anonimizada;
+  o arquivo real, não versionado, ficaria em `data/raw/`).
+- `PASTA_SAIDA` — `data/processed_estudo/`, onde vai o resultado limpo
+  da versão de estudo. É uma pasta separada da produção
+  (`data/processed/`), de propósito: o `kpis.json` da versão de
+  estudo é menor (6 chaves, sem a chave `validacao`) e, se fosse
+  para a mesma pasta, apagaria o `kpis.json` completo da produção.
+- `COLUNAS_OBRIGATORIAS` — lista das 10 colunas que não podem faltar,
+  incluindo as 5 que o seu dashboard exige (Ativo, Categoria, Status,
+  Total de Horas Apontadas e Responsáveis).
 
 **Para lembrar:** se o caminho estiver errado, o erro aparece aqui,
 logo no começo. Isso é bom.
 
-## Bloco 1 — EXTRACT: ler o arquivo (linhas 9 a 15)
+## Bloco 1 — EXTRACT: ler o arquivo (Passos 9 a 15)
 
 **O que é:** pegar o dado como ele veio, sem mudar nada ainda.
 
@@ -48,7 +55,7 @@ logo no começo. Isso é bom.
 
 **Resultado esperado:** `Linhas lidas: 546`.
 
-## Bloco 2 — TRANSFORM: limpar (linhas 16 a 28)
+## Bloco 2 — TRANSFORM: limpar (Passos 16 a 28)
 
 **O que é:** transformar dado sujo em dado confiável. É aqui que está
 90% do trabalho de engenharia de dados.
@@ -93,7 +100,7 @@ logo no começo. Isso é bom.
 - `n_categorias` — quantas categorias a OS tem. Se for 2, ela vai
   aparecer 2 vezes na tabela explodida.
 
-## Bloco 3 — KPIs: calcular (linhas 29 a 35)
+## Bloco 3 — KPIs: calcular (Passos 29 a 35)
 
 **O que é:** responder perguntas com os dados limpos, não com número fixo.
 
@@ -103,6 +110,12 @@ logo no começo. Isso é bom.
 - `taxa_conclusao = concluidas / total * 100` — porcentagem.
 - `df["horas_estimadas"].sum()` — soma a coluna inteira.
 - `kpis = {...}` — guarda tudo num dicionário: chave e valor.
+  Atenção: o `kpis.json` da versão de estudo é menor que o da
+  produção — tem 6 chaves (total, concluídas, taxa, horas e status)
+  e não tem a chave `validacao` nem `horas_por_local` ou
+  `os_por_*`. Por isso ele vai para `data/processed_estudo/` e
+  não para `data/processed/`: para conferir a validação, use o
+  `kpis.json` da produção (ou o `kpis_amostra.json` commitado).
 
 **Números que têm que bater:**
 - Total: 546
@@ -112,7 +125,7 @@ logo no começo. Isso é bom.
 
 Se bater, o pipeline leu os mesmos dados que você tratava na mão.
 
-## Bloco 4 — LOAD: salvar (linhas 36 a 42)
+## Bloco 4 — LOAD: salvar (Passos 36 a 42)
 
 **O que é:** guardar o resultado limpo para usar depois.
 
@@ -140,7 +153,7 @@ Se bater, o pipeline leu os mesmos dados que você tratava na mão.
 
 1. Rode: `python3 src/pipeline_estudo.py`
 2. Leia a saída no terminal e confira os 4 números.
-3. Abra `data/processed/os_limpo.csv` e ache a OS 47973.
+3. Abra `data/processed_estudo/os_limpo.csv` e ache a OS 47973.
    Ela tem 2 categorias. Veja como ela aparece em `os_categorias.csv`.
 4. Mude uma coisa de cada vez e rode de novo. Ex: troque o `print`
    da taxa para mostrar também as em aberto.

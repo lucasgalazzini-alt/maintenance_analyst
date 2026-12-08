@@ -1052,6 +1052,7 @@ td.mt-ed{outline:none}
         <div class="bl-emerg-box-os" id="bl-valTotalEmergOS">—</div>
       </div>
     </div>
+    <div style="font-size:.68rem;color:var(--text-light);margin-top:10px">Mecânica e Elétrica incluem as OS com as duas especialidades (6 OS, 21,22h na amostra); o total conta cada OS uma só vez.</div>
   </div>
 
   <!-- TOP 5 POR CATEGORIA -->
@@ -1644,19 +1645,19 @@ td.mt-ed{outline:none}
     </div>
     <div class="kpi-card" style="padding:18px 20px;border:1px solid #e3dfeb;border-top:4px solid var(--brand)">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <div class="kpi-label" style="font-size:.58rem;display:flex;align-items:center;gap:4px">MTTR Médio <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">Mean Time To Repair — Tempo médio de reparo das falhas emergenciais em minutos.</span></span></div>
+        <div class="kpi-label" style="font-size:.58rem;display:flex;align-items:center;gap:4px">MTTR Geral <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">Mean Time To Repair — total de horas emergenciais dividido pelo nº de OS emergenciais concluídas. Não é a média das médias por ativo.</span></span></div>
         <div style="font-size:.6rem;font-weight:700;color:#991b1b;background:#fee2e2;padding:2px 7px;border-radius:20px">MENOR É MELHOR</div>
       </div>
       <div class="kpi-val" id="rg-mttrMedio" style="color:var(--brand);font-size:2rem;line-height:1">—</div>
-      <div class="kpi-sub" style="margin-top:6px">Tempo médio de reparo (min)</div>
+      <div class="kpi-sub" id="rg-mttrMedioSub" style="margin-top:6px">Tempo médio de reparo (min)</div>
     </div>
     <div class="kpi-card" style="padding:18px 20px;border:1px solid #e3dfeb;border-top:4px solid var(--orange)">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <div class="kpi-label" style="font-size:.58rem;display:flex;align-items:center;gap:4px">Taxa Emergencial <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">% das horas totais gastas em manutenção emergencial. Meta: abaixo de 30%.</span></span></div>
+        <div class="kpi-label" style="font-size:.58rem;display:flex;align-items:center;gap:4px">Taxa Emergencial <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">% das horas concluídas em manutenção emergencial. Denominador: total de horas apontadas das OS concluídas (inclui todas as categorias, não só 4). Meta: abaixo de 30%.</span></span></div>
         <div style="font-size:.6rem;font-weight:700;color:#92400e;background:#ffedd5;padding:2px 7px;border-radius:20px">META: &lt;30%</div>
       </div>
       <div class="kpi-val" id="rg-taxaEmerg" style="color:var(--orange);font-size:2rem;line-height:1">—</div>
-      <div class="kpi-sub" style="margin-top:6px">do tempo total apontado</div>
+      <div class="kpi-sub" id="rg-taxaEmergSub" style="margin-top:6px">do tempo total apontado (concluídas)</div>
     </div>
     <div class="kpi-card" style="padding:18px 20px;border:1px solid #e3dfeb;border-top:4px solid var(--blue)">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
@@ -1711,6 +1712,7 @@ td.mt-ed{outline:none}
         <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px"><span>Mecânica:</span><span id="rg-valMec" class="mono" style="color:var(--brand)">—</span></div>
         <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px"><span>Elétrica:</span><span id="rg-valEle" class="mono" style="color:var(--brand-gold)">—</span></div>
         <div style="display:flex;justify-content:space-between;border-top:2px solid var(--text-main);padding-top:5px"><span style="font-weight:900;font-size:.82rem">TOTAL:</span><span id="rg-valTotalEmerg" class="mono" style="font-weight:900;color:var(--brand)">—</span></div>
+        <div style="font-size:.68rem;color:var(--text-light);margin-top:8px">Mecânica e Elétrica incluem as 6 OS com as duas especialidades (21,22h na amostra); o total conta cada OS uma só vez.</div>
       </div>
     </div>
   </div>
@@ -2391,6 +2393,9 @@ function processar(dados) {
   // listaOcorrCategoria: lista simples (uma linha por ordem) de cada categoria, só para consulta/verificação
   let listaOcorrCategoria = { ajuste: [], emergencial: [], apoio: [], falha: [] };
   let hEmergMec = 0, hEmergEle = 0, osEmergMec = 0, osEmergEle = 0;
+  // OS emergencial com Mecânica E Elétrica: conta nas duas especialidades,
+  // mas o total emergencial conta 1 vez (antes somava as duas e inflava o total).
+  let hEmergAmbas = 0, osEmergAmbas = 0;
 
   function acumAtivoCategoria(catKey, ativo, h, titulo, resp) {
     if (ativo === 'Sem ativo') return; // Sem ativo nao entra nos rankings por ativo; as OS continuam nos totais e nos totais por categoria.
@@ -2471,8 +2476,11 @@ function processar(dados) {
       emergTotal.ordens++; emergTotal.horas += h;
       acumAtivoCategoria('emergencial', ativo, h, titulo, resp);
       listaOcorrCategoria.emergencial.push({ ativo, titulo, resp, h, os: l['Nº OS'] || l['OS'] || l['Numero OS'] || l['Número OS'] || l['N° OS'] || '' });
-      if (catL.includes('mecânica') || catL.includes('mecanica')) { hEmergMec += h; osEmergMec++; }
-      if (catL.includes('elétrica') || catL.includes('eletrica')) { hEmergEle += h; osEmergEle++; }
+      const eMec = catL.includes('mecânica') || catL.includes('mecanica');
+      const eEle = catL.includes('elétrica') || catL.includes('eletrica');
+      if (eMec) { hEmergMec += h; osEmergMec++; }
+      if (eEle) { hEmergEle += h; osEmergEle++; }
+      if (eMec && eEle) { hEmergAmbas += h; osEmergAmbas++; }
     }
 
     if (ativo !== 'N/A' && ativo !== 'Sem ativo' && concluido && eEmerg) {
@@ -2518,7 +2526,7 @@ function processar(dados) {
   renderRelatorioGeral(porEquipFalha, porManut, porCat, porAjusteAtivo, horasSetores, hPeriodo, meta, st);
 
   // ── Novas seções importadas: Análise de Falhas, Time Técnico, Backlog ──
-  renderCorretivasEmergenciais(hEmergMec, hEmergEle, osEmergMec, osEmergEle);
+  renderCorretivasEmergenciais(hEmergMec, hEmergEle, osEmergMec, osEmergEle, hEmergAmbas, osEmergAmbas);
   renderResumoTop4PorCategoria(porAtivoCategoria, window._catTotaisFalhas);
   renderTop5PorCategoria(porAtivoCategoria);
   blRebuildDonut();
@@ -2794,17 +2802,25 @@ function renderTabelas(equips, manuts, cats, hPeriodo, meta) {
 ══════════════════════════════════════ */
 let chartsFalhas = [];
 
-function renderCorretivasEmergenciais(hEmergMec, hEmergEle, osEmergMec, osEmergEle) {
+function renderCorretivasEmergenciais(hEmergMec, hEmergEle, osEmergMec, osEmergEle, hEmergAmbas, osEmergAmbas) {
+  // hEmergMec/hEmergEle INCLUEM as OS com as duas especialidades; por isso
+  // o total NÃO é a soma dos dois: tira a interseção (Ambas) uma vez.
+  // Na amostra: Mec 87,55h/50 OS + Ele 54,90h/31 OS - Ambas 21,22h/6 OS
+  // = 121,23h / 75 OS distintas (antes o total mostrava 142,45h / 81 OS).
+  hEmergAmbas = hEmergAmbas || 0; osEmergAmbas = osEmergAmbas || 0;
+  const hMecSo = hEmergMec - hEmergAmbas, hEleSo = hEmergEle - hEmergAmbas;
+  const hTotal = hEmergMec + hEmergEle - hEmergAmbas;
+  const osTotal = osEmergMec + osEmergEle - osEmergAmbas;
   const canvas = document.getElementById('bl-grafEmergenciais');
   if (!canvas) return;
   const idx = chartsFalhas.findIndex(c => c.canvas?.id === 'bl-grafEmergenciais');
   if (idx >= 0) { chartsFalhas[idx].destroy(); chartsFalhas.splice(idx, 1); }
-  const maxEmerg = Math.max(hEmergMec, hEmergEle, 0.01);
+  const maxEmerg = Math.max(hMecSo, hEleSo, hEmergAmbas, 0.01);
   const gc = new Chart(canvas, {
     type: 'bar',
     data: {
-      labels: ['Mecânica', 'Elétrica'],
-      datasets: [{ data: [hEmergMec, hEmergEle], backgroundColor: ['rgba(37,99,235,0.85)', 'rgba(59,130,246,0.85)'], borderRadius: 6, barThickness: 28 }]
+      labels: ['Mecânica', 'Elétrica', 'Mec. + Elét.'],
+      datasets: [{ data: [hMecSo, hEleSo, hEmergAmbas], backgroundColor: ['rgba(37,99,235,0.85)', 'rgba(59,130,246,0.85)', 'rgba(124,58,237,0.85)'], borderRadius: 6, barThickness: 28 }]
     },
     options: {
       indexAxis: 'y', maintainAspectRatio: false, layout: { padding: { right: 60 } },
@@ -2823,11 +2839,11 @@ function renderCorretivasEmergenciais(hEmergMec, hEmergEle, osEmergMec, osEmergE
   document.getElementById('bl-valMecOS').textContent = osEmergMec + ' OS';
   document.getElementById('bl-valEle').textContent = fmtH(hEmergEle) + 'h';
   document.getElementById('bl-valEleOS').textContent = osEmergEle + ' OS';
-  document.getElementById('bl-valTotalEmerg').textContent = fmtH(hEmergMec + hEmergEle) + 'h';
-  document.getElementById('bl-valTotalEmergOS').textContent = (osEmergMec + osEmergEle) + ' OS';
+  document.getElementById('bl-valTotalEmerg').textContent = fmtH(hTotal) + 'h';
+  document.getElementById('bl-valTotalEmergOS').textContent = osTotal + ' OS';
 
   // Achado principal (também usado pelo comparativo, mas calculado aqui como fallback inicial)
-  const total = hEmergMec + hEmergEle;
+  const total = hTotal;
   const achado = document.getElementById('bl-achadoText');
   if (achado && total > 0) {
     const maiorEsp = hEmergMec >= hEmergEle ? 'Mecânica' : 'Elétrica';
@@ -3413,20 +3429,34 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
 
   const hPrev = (['Preventiva Mecânica','Preventiva Elétrica','Inspeção Mecânica','Inspeção Elétrica'].reduce((s, k) => s + (cats[k]?.h || 0), 0));
   const hCorrP = (['Corretiva Planejada Mecânica','Corretiva Planejada Elétrica'].reduce((s, k) => s + (cats[k]?.h || 0), 0));
-  const hEmerg = (cats['Emergencial Mecânica']?.h || 0) + (cats['Emergencial Elétrica']?.h || 0);
+  // Emergencial de verdade: qualquer categoria que contenha "emergencial",
+  // inclusive OS multi-categoria (ex: "Emergencial Mecânica, Apoio à Produção").
+  // Antes só contava as duas strings exatas ("Emergencial Mecânica" e
+  // "Emergencial Elétrica") e deixava 10 OS / 26,63h de fora (94,60h em vez
+  // de 121,23h). cats só tem OS concluídas, então isto é só concluídas.
+  const emergEntries = Object.entries(cats).filter(([k]) => k.toLowerCase().includes('emergencial'));
+  const hEmerg = emergEntries.reduce((s, [, v]) => s + v.h, 0);
+  const qtdEmerg = emergEntries.reduce((s, [, v]) => s + v.qtd, 0);
   const hAjust = cats['Ajuste Técnico / Regulagem']?.h || 0;
-  const hTot = hPrev + hCorrP + hEmerg + hAjust || 1;
+  // Denominador da taxa emergencial: total de horas apontadas das OS
+  // concluídas (todas as categorias). Antes o denominador era só a soma
+  // de 4 grupos (475,89h) e não era rotulado: 94,60/475,89 = 19,9%.
+  // Agora: 121,23/1009,27 = 12,0% na amostra.
+  const hTotConcl = Object.values(cats).reduce((s, v) => s + v.h, 0) || 1;
   const backlog = st.aberto + st.progresso + st.espera;
 
-  const mttrArr = Object.values(equips).filter(v => v.f > 0).map(v => (v.h * 60) / v.f);
-  const mttrMedio = mttrArr.length ? Math.round(mttrArr.reduce((a, b) => a + b, 0) / mttrArr.length) : 0;
+  // MTTR GERAL = horas emergenciais / nº de OS emergenciais (cada OS 1 vez).
+  // Antes era a média das médias por ativo (88 min); o geral é 97,0 min
+  // na amostra (121,23h / 75 OS). A média das médias pesava igual um
+  // ativo com 1 falha e um com 20 falhas.
+  const mttrMedio = qtdEmerg > 0 ? Math.round((hEmerg * 60) / qtdEmerg) : 0;
   const estBacklogH = (backlog * (mttrMedio / 60)).toFixed(1);
 
-  document.getElementById('rg-pPrev').textContent = (hPrev/hTot*100).toFixed(1)+'%';
+  document.getElementById('rg-pPrev').textContent = (hPrev/hTotConcl*100).toFixed(1)+'%';
   document.getElementById('rg-hPrev').textContent = fmtH(hPrev)+'h';
-  document.getElementById('rg-pCorrP').textContent = (hCorrP/hTot*100).toFixed(1)+'%';
+  document.getElementById('rg-pCorrP').textContent = (hCorrP/hTotConcl*100).toFixed(1)+'%';
   document.getElementById('rg-hCorrP').textContent = fmtH(hCorrP)+'h';
-  document.getElementById('rg-pEmerg').textContent = (hEmerg/hTot*100).toFixed(1)+'%';
+  document.getElementById('rg-pEmerg').textContent = (hEmerg/hTotConcl*100).toFixed(1)+'%';
   document.getElementById('rg-hEmerg').textContent = fmtH(hEmerg)+'h';
   document.getElementById('rg-backlogOS').textContent = backlog + ' OS';
   document.getElementById('rg-backlogH').textContent = '~'+estBacklogH+'h est.';
@@ -3439,11 +3469,14 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
   if (icSubEl) icSubEl.textContent = `${st.concluido} de ${st.total} OS`;
 
   if (document.getElementById('rg-mttrMedio')) document.getElementById('rg-mttrMedio').textContent = mttrMedio > 0 ? mttrMedio + 'min' : '—';
+  const mttrSubEl = document.getElementById('rg-mttrMedioSub');
+  if (mttrSubEl) mttrSubEl.textContent = qtdEmerg > 0 ? `MTTR geral: ${fmtH(hEmerg)} / ${qtdEmerg} OS emergenciais` : 'Sem OS emergenciais';
 
-  const hTotEmerg = hEmerg; const hAllTypes = hPrev + hCorrP + hEmerg + hAjust || 1;
-  const taxaEmerg = (hTotEmerg / hAllTypes * 100).toFixed(1);
+  const taxaEmerg = (hEmerg / hTotConcl * 100).toFixed(1);
   const teEl = document.getElementById('rg-taxaEmerg');
   if (teEl) { teEl.textContent = taxaEmerg + '%'; teEl.style.color = parseFloat(taxaEmerg) > 35 ? 'var(--brand)' : parseFloat(taxaEmerg) > 20 ? 'var(--orange)' : 'var(--green)'; }
+  const teSubEl = document.getElementById('rg-taxaEmergSub');
+  if (teSubEl) teSubEl.textContent = `${fmtH(hEmerg)} emergenciais de ${fmtH(hTotConcl)} concluídas`;
 
   const qtdCorrKpi = Object.entries(cats).filter(([k])=>k.toLowerCase().includes('corretiva')||k.toLowerCase().includes('emergencial')).reduce((s,[,v])=>s+v.qtd,0);
   const qtdPrevKpi = Object.entries(cats).filter(([k])=>k.toLowerCase().includes('preventiva')||k.toLowerCase().includes('inspeção')).reduce((s,[,v])=>s+v.qtd,0);
@@ -3453,8 +3486,11 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
   if (rpEl) { rpEl.textContent = ratioPC; rpEl.style.color = parseFloat(ratioPC) >= 1 ? 'var(--green)' : 'var(--brand)'; }
   if (rpSubEl) rpSubEl.textContent = `${qtdPrevKpi} prev. / ${qtdCorrKpi} corr.`;
 
-  // Distribuicao bar
-  const pPrev=(hPrev/hTot*100).toFixed(1), pCorrP=(hCorrP/hTot*100).toFixed(1), pEmerg=(hEmerg/hTot*100).toFixed(1), pAjust=(hAjust/hTot*100).toFixed(1);
+  // Distribuicao bar — % do total de horas concluídas; "Outras" fecha os
+  // 100% (Apoio à Produção, Predial etc.). Antes a barra somava 4 grupos
+  // sem dizer o denominador (475,89h) e parecia somar 100% sozinha.
+  const hOutras = Math.max(0, hTotConcl - (hPrev + hCorrP + hEmerg + hAjust));
+  const pPrev=(hPrev/hTotConcl*100).toFixed(1), pCorrP=(hCorrP/hTotConcl*100).toFixed(1), pEmerg=(hEmerg/hTotConcl*100).toFixed(1), pAjust=(hAjust/hTotConcl*100).toFixed(1), pOutras=(hOutras/hTotConcl*100).toFixed(1);
   const cgDist = document.getElementById('rg-grafDistribuicao');
   if (cgDist) {
     const existIdx = charts.findIndex(c => c.canvas?.id === 'rg-grafDistribuicao');
@@ -3465,7 +3501,8 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
           {label:'Preventiva/Inspeção',data:[+pPrev],backgroundColor:'#10b981',borderRadius:4},
           {label:'Corretiva Planejada',data:[+pCorrP],backgroundColor:'#61AEFF',borderRadius:0},
           {label:'Emergencial',data:[+pEmerg],backgroundColor:'#2563eb',borderRadius:0},
-          {label:'Ajuste/Regulagem',data:[+pAjust],backgroundColor:'#948da3',borderRadius:4}
+          {label:'Ajuste/Regulagem',data:[+pAjust],backgroundColor:'#948da3',borderRadius:4},
+          {label:'Outras',data:[+pOutras],backgroundColor:'#cbd5e1',borderRadius:4}
         ]
       },
       options:{indexAxis:'y',maintainAspectRatio:false,
@@ -3490,17 +3527,22 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
     }
   }
 
-  // rg emergencial
-  const hMec = cats['Emergencial Mecânica']?.h || 0;
-  const hEle = cats['Emergencial Elétrica']?.h || 0;
+  // rg emergencial — Mec/Elétrica INCLUEM as OS com as duas especialidades;
+  // o total é o emergencial de verdade (cada OS 1 vez). Antes o total era
+  // a soma dos dois (142,45h / 81 OS); o correto é 121,23h / 75 OS.
+  const isMec = k => k.toLowerCase().includes('emergencial') && (k.toLowerCase().includes('mecânica') || k.toLowerCase().includes('mecanica'));
+  const isEle = k => k.toLowerCase().includes('emergencial') && (k.toLowerCase().includes('elétrica') || k.toLowerCase().includes('eletrica'));
+  const hMec = Object.entries(cats).filter(([k]) => isMec(k)).reduce((s, [, v]) => s + v.h, 0);
+  const hEle = Object.entries(cats).filter(([k]) => isEle(k)).reduce((s, [, v]) => s + v.h, 0);
+  const hAmbas = Object.entries(cats).filter(([k]) => isMec(k) && isEle(k)).reduce((s, [, v]) => s + v.h, 0);
   document.getElementById('rg-valMec').textContent = fmtH(hMec)+'h';
   document.getElementById('rg-valEle').textContent = fmtH(hEle)+'h';
-  document.getElementById('rg-valTotalEmerg').textContent = fmtH(hMec+hEle)+'h';
+  document.getElementById('rg-valTotalEmerg').textContent = fmtH(hEmerg)+'h';
   const cEsp = document.getElementById('rg-grafEmergEsp');
   if (cEsp && (hMec>0||hEle>0)) {
     const idx = charts.findIndex(c => c.canvas?.id === 'rg-grafEmergEsp');
     if (idx>=0){charts[idx].destroy();charts.splice(idx,1);}
-    const re = new Chart(cEsp,{type:'doughnut',data:{labels:['Mecânica','Elétrica'],datasets:[{data:[hMec,hEle],backgroundColor:['#2563eb','#ef4444'],borderWidth:3,borderColor:'#fff'}]},options:{maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{weight:'700',size:10}}},datalabels:{display:true,color:'#fff',font:{weight:'800',size:10},formatter:(v,ctx)=>{const s=ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);return v>0?(v*100/s).toFixed(0)+'%':''}}}}});
+    const re = new Chart(cEsp,{type:'doughnut',data:{labels:['Mecânica','Elétrica','Mec. + Elét.'],datasets:[{data:[hMec-hAmbas,hEle-hAmbas,hAmbas],backgroundColor:['#2563eb','#ef4444','#7c3aed'],borderWidth:3,borderColor:'#fff'}]},options:{maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{weight:'700',size:10}}},datalabels:{display:true,color:'#fff',font:{weight:'800',size:10},formatter:(v,ctx)=>{const s=ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);return v>0?(v*100/s).toFixed(0)+'%':''}}}}});
     charts.push(re);
   }
 
@@ -3562,10 +3604,10 @@ function renderRelatorioGeral(equips, manuts, cats, ajustes, setores, hPeriodo, 
     }).join('');
   }
 
-  // Perfil maintenance
-  const pPrevPct = parseFloat((hPrev/hTot*100).toFixed(1));
-  const pEmergPct = parseFloat((hEmerg/hTot*100).toFixed(1));
-  let perfil = 'EQUILIBRADA', perfilMsg = `Com ${(hCorrP/hTot*100).toFixed(1)}% em corretiva planejada, a manutenção está em transição. Aumentar o plano preventivo.`;
+  // Perfil maintenance — % do total de horas concluídas (hTotConcl).
+  const pPrevPct = parseFloat((hPrev/hTotConcl*100).toFixed(1));
+  const pEmergPct = parseFloat((hEmerg/hTotConcl*100).toFixed(1));
+  let perfil = 'EQUILIBRADA', perfilMsg = `Com ${(hCorrP/hTotConcl*100).toFixed(1)}% em corretiva planejada, a manutenção está em transição. Aumentar o plano preventivo.`;
   if (pEmergPct > 35) { perfil = 'REATIVA'; perfilMsg = `Com ${pEmergPct}% emergencial, a manutenção está respondendo a falhas em vez de preveni-las. Revisar plano de preventivas urgentemente.`; }
   else if (pPrevPct >= 50) { perfil = 'PROATIVA'; perfilMsg = `Com ${pPrevPct}% em preventivas/inspeções, a manutenção está bem estruturada. Manter e evoluir o plano preventivo.`; }
   dadosGlobais.perfil = perfil;
