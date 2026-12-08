@@ -1,0 +1,8 @@
+# Dados reais da empresa — NÃO subir para o GitHub
+data/raw/
+data/processed/
+# Bancos SQLite são gerados pelo pipeline/modelagem — não versionar
+*.db
+__pycache__/
+# A pasta data/sample/ NÃO está ignorada: a amostra anonimizada
+# (.txt, .csv, .json) pode e deve ser versionada.

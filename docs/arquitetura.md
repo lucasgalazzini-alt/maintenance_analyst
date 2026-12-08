@@ -1,0 +1,99 @@
+# Arquitetura — decisões, fluxo e limitações
+
+## Fluxo
+
+```
+Tractian (export .txt)
+  → src/pipeline.py (ETL)
+    → os_limpo.csv + os_categorias.csv + kpis.json + manutencao.db
+  → src/modelagem.py (modelo dimensional)
+    → modelo.db: dim_ativo, dim_tecnico, dim_categoria, dim_tempo,
+      fct_ordem_servico, ponte_os_categoria
+  → tests/test_pipeline.py (validação)
+  → Dashboard / SQL (consumo)
+```
+
+O dashboard HTML (PCM PRO v5.0) hoje ainda é alimentado por upload
+manual de `.xlsx`. Ligar o JSON do pipeline ao dashboard é um próximo
+passo, não desta versão.
+
+## Decisões
+
+### 1. Por que ler UTF-16 e TAB explicitamente?
+Porque é assim que o Tractian exporta. Ler como UTF-8/CSV quebra os
+acentos e mistura as colunas. O pipeline diz `encoding="utf-16"` e
+`sep="\t"` para não depender de adivinhação. Se o Tractian mudar o
+formato, o pipeline falha com erro claro na validação de colunas —
+isso é melhor do que gerar KPI errado em silêncio.
+
+### 2. Por que ID é a chave?
+ID é o único campo que identifica uma OS sem ambiguidade. Título,
+ativo e data se repetem. Por isso: ID vira inteiro, duplicata por ID
+é removida e a contagem de duplicatas entra na validação.
+
+### 3. Por que categoria explodida?
+Uma OS pode ter 2 ou 3 categorias no mesmo campo, separadas por
+vírgula. Se contarmos só a primeira, as outras categorias ficam
+subestimadas. Se contarmos a OS inteira em cada categoria, o total de
+OS por categoria soma mais que 170. As duas contagens são válidas,
+para perguntas diferentes — por isso existem duas tabelas:
+- `os_limpo.csv`: 1 linha por OS, com `categoria_principal` (a primeira).
+- `os_categorias.csv`: 1 linha por OS × categoria (188 linhas na amostra).
+
+**Pergunta em aberto:** o David ainda não respondeu se, no trabalho
+dele, uma OS com 2 categorias conta nas duas ou só na principal.
+Enquanto não responder, as duas tabelas ficam disponíveis e o README
+deixa a dúvida registrada. Não inventar a regra.
+
+### 4. Por que SQLite nesta fase?
+Porque não precisa instalar servidor, o arquivo `.db` vai junto com o
+projeto e dá para treinar SQL de verdade (JOIN, GROUP BY). Para
+produção, com vários usuários e carga semanal maior, o próximo passo
+seria Postgres ou DuckDB + Parquet. Não complicar antes da hora.
+
+### 5. Por que horas em decimal e não em HH:MM:SS?
+Porque texto não soma. `07:30:00` precisa virar `7.5` para somar,
+tirar média e comparar. A conversão é horas + minutos/60 +
+segundos/3600, com 4 casas decimais no cálculo e 2 nos totais.
+
+### 6. Por que Responsáveis vira vazio quando é "-"?
+Porque `-` não é uma pessoa. Contar `-` como técnico inflaria a
+equipe e distorceria horas por técnico. Dado ausente é dado ausente:
+vira vazio e entra na contagem de `sem_responsavel` (6 na amostra).
+
+### 7. Por que a amostra anonimizada mantém os números?
+Porque o objetivo da amostra é provar que o pipeline funciona.
+Se mudássemos horas ou datas, os KPIs não bateriam mais com o real
+e a amostra perderia o valor. Só nomes foram trocados, por códigos
+consistentes por frequência individual.
+
+### 8. Por que tecnico_id é o primeiro responsável?
+Simplificação consciente da v1: a fct tem uma coluna `tecnico_id`,
+e uma OS pode ter vários técnicos. Para não duplicar a OS na fct,
+atribuímos o primeiro nome da lista. As horas dessa OS vão inteiras
+para ele nessa consulta. A divisão correta de horas por técnico
+(ponte OS × técnico, com rateio ou sem rateio) é um próximo passo
+e está registrada como limitação, não escondida.
+
+## Limitações conhecidas
+
+1. **MTBF, MTTR e disponibilidade não são calculados aqui ainda.**
+   Eles dependem de "horas do período" (padrão 95 h no dashboard) e
+   da regra "só paradas emergenciais contam para disponibilidade".
+   Esses dois parâmetros são digitados na tela e não estão no arquivo.
+2. **Horas por técnico são aproximadas** (ver decisão 8).
+3. **Sem orquestração:** o pipeline roda manualmente. Não há
+   agendamento nem log de execução versionado.
+4. **Sem teste de schema do dashboard:** o pipeline valida as colunas
+   que ele precisa, mas não garante que o `.xlsx` gerado depois terá
+   exatamente o formato que o dashboard espera.
+5. **Dados de um único período** (1 a 7 de novembro de 2026).
+   Comparativo de períodos depende de salvar cada semana separada —
+   o modelo já prevê isso com `dim_tempo`, mas ainda não há rotina
+   de acúmulo semanal.
+
+### Observação: 1 título contém quebra de linha
+Uma OS (ID 48105) tem o título com quebra de linha dentro de aspas
+no arquivo bruto. Por isso o arquivo não pode ser lido com split de
+linhas: é preciso usar o módulo `csv` com `delimiter="\t"`, que
+respeita as aspas. O pandas já faz isso. O teste 6b cobre esse caso.

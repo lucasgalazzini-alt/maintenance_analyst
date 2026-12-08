@@ -1,0 +1,78 @@
+{
+  "periodo": {
+    "data_min": "2026-11-02",
+    "data_max": "2026-11-07",
+    "total_os": 170
+  },
+  "status": {
+    "Concluída": 136,
+    "Em Aberto": 31,
+    "Em Espera": 2,
+    "Em Progresso": 1
+  },
+  "taxa_conclusao_pct": 80.0,
+  "horas_estimadas_total": 339.63,
+  "horas_apontadas_total": 303.9,
+  "horas_por_local": {
+    "Amônia sala de Maquina 01 e 02": 3.5,
+    "Antecâmara Fria Produto Acabado": 12.0,
+    "Barreira Sanitária": 1.0,
+    "Doca Recebimento 01": 2.88,
+    "Embalagem Primária": 124.85,
+    "Embalagem Primária e Secundária": 27.42,
+    "Embalagem Secundária": 34.03,
+    "Manipulação": 49.13,
+    "Manipulação, Embalagem Primária e Secundária": 5.0,
+    "Oficina Mecânica Externa": 16.83,
+    "Predial": 10.5,
+    "Sala de Ar Comprimido/Caldeiraria": 1.0,
+    "Sala de Higienização": 7.0,
+    "Sala de Soja": 8.75
+  },
+  "os_por_categoria_principal": {
+    "Ajuste Técnico / Regulagem": 28,
+    "Apoio à Produção": 20,
+    "Corretiva Planejada Mecânica": 17,
+    "Inspeção Mecânica": 16,
+    "Emergencial Elétrica": 12,
+    "Caldeiraria": 11,
+    "Preventiva Mecânica": 10,
+    "Emergencial Mecânica": 9,
+    "Preventiva Elétrica": 9,
+    "Preventiva Refrigeração": 8
+  },
+  "os_por_responsavel": {
+    "Tecnico_01": 27,
+    "Tecnico_03": 19,
+    "Tecnico_02": 19,
+    "Tecnico_06": 13,
+    "Tecnico_04": 12,
+    "Tecnico_07": 12,
+    "Tecnico_08": 11,
+    "Tecnico_05": 10,
+    "Tecnico_09": 8,
+    "Tecnico_11": 6
+  },
+  "os_por_ativo": {
+    "Envelopadora 01 - Ilapak": 12,
+    "Túnel de Congelamento Hambúrguer": 11,
+    "Envelopadora 05 - Ilapak": 9,
+    "Envelopadora 04 - Ilapak": 8,
+    "Acompanhamento de Produção": 8,
+    "Oficina Mecânica Externa": 8,
+    "Encartuchadora 02": 5,
+    "Envelopadora 02 - Torfresma": 5,
+    "Coleiros": 5,
+    "Contadora 04": 4
+  },
+  "validacao": {
+    "linhas_lidas": 170,
+    "linhas_apos_dedup": 170,
+    "ids_duplicados_removidos": 0,
+    "datas_invalidas": 0,
+    "sem_responsavel": 6,
+    "sem_categoria": 0,
+    "horas_estimadas_negativas": 0,
+    "horas_apontadas_negativas": 0
+  }
+}

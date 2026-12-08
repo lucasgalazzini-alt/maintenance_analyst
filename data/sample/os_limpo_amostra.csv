@@ -1,0 +1,172 @@
+ID,Título,Status,Ativo,Local,Responsáveis,Categoria,categoria_principal,n_categorias,data_vencimento,horas_estimadas,horas_apontadas
+46263,Fabricar 03 carrinho de apoio para atividades de manutenção na produção,Em Aberto,Oficina Mecânica Externa,Oficina Mecânica Externa,"Tecnico_05, Tecnico_16",Caldeiraria,Caldeiraria,1,2026-11-07,4.0,0.0
+46264,Fabricar estrado em inox para apoio de caixas limpas na higienização,Em Aberto,Oficina Mecânica Externa,Oficina Mecânica Externa,"Tecnico_05, Tecnico_16",Caldeiraria,Caldeiraria,1,2026-11-07,6.0,0.0
+46272,Fazer proteção para o servomotor da roda estrela 07,Em Aberto,6.4-Conjunto Roda estrela,Embalagem Primária,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-07,4.0,0.0
+46795,Acabamento da Porta Nova da Antecâmara,Em Progresso,Antecâmara Fria Produto Acabado,Antecâmara Fria Produto Acabado,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-07,4.0,12.0
+47626,Padronização das Proteções dos Motores das Rodas Estrelas 01 a 07,Em Aberto,Rodas Estrelas 01 a 07,Embalagem Primária,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-07,5.0,0.0
+47627,Confecção das Proteções dos Motores das Roscas da Manipulação,Em Aberto,Manipulação,Manipulação,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-07,5.0,0.0
+47628,"Instalação das Proteções das Mordaças das Encartuchadeiras 01, 03, 04, 05 e 07",Em Aberto,"Encartuchadeiras 01, 03, 04, 05 e 07",Embalagem Secundária,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-07,2.0,0.0
+47875,Envelopadora 5 - desgaste na transmissão,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_12,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-07,6.0,6.0
+47946,Manutenção Preventiva no Carro de Transmissão - Envelopadora 02,Em Aberto,2.2 - Carro de Transmissão - ENV02,Embalagem Primária,,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-06,3.5,0.0
+47948,Envelopadora 05: Falha na selagem na mordaça,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_01,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-03,1.0,1.0
+47952,"Ligação, Aquecimento e Teste dos Coleiros",Concluída,Coleiros,Embalagem Secundária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-02,2.5,0.0167
+47960,"Ligação, Aquecimento e Teste dos Coleiros",Concluída,Coleiros,Embalagem Secundária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-03,2.5,1.3333
+47961,CheckList - Teste das Datadoras (Start),Concluída,Datadoras,Embalagem Primária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-03,3.0,6.0
+47962,Contadora 04 - Troca de 4 Relé Finder,Concluída,Contadora 04,Embalagem Secundária,Tecnico_11,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-03,0.0833,0.0833
+47964,Troca da mangueira de ar (rachou) no forro,Concluída,Sala de Ar Comprimido/Caldeiraria,Sala de Ar Comprimido/Caldeiraria,Tecnico_04,Predial,Predial,1,2026-11-03,1.0,1.0
+47965,Envelopadora 01 - Queima do Bloco do rolete aquecido,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_11,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-03,0.1667,0.1667
+47967,Contadora 04 - Troca dos componentes do Sistema de Contagem,Em Espera,Contadora 04,Embalagem Secundária,Tecnico_02,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-07,5.0,0.0
+47968,Contadora 07 - Troca dos componentes do Sistema de Contagem,Em Espera,Contadora 07,Embalagem Primária,Tecnico_04,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-07,5.0,0.0
+47969,Cano furado na baia da ETE,Concluída,ETE,Predial,Tecnico_09,Predial,Predial,1,2026-11-03,0.6667,0.6667
+47970,Limpeza da oficina externa,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_09,Predial,Predial,1,2026-11-03,1.0,1.0
+47971,Ajuste e regulagem da rodada estrela e guias do rotativo 02,Concluída,Rotativo 02,Embalagem Primária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-03,2.3,2.3
+47972,Ajuste e regulagem de velocidade do rotativo 02,Concluída,Rotativo 02,Embalagem Primária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-03,0.5333,0.5333
+47973,Ajuste de velocidade do rotativo 04,Concluída,Rotativo 04,Embalagem Primária,Tecnico_02,"Ajuste Técnico / Regulagem, Apoio à Produção",Ajuste Técnico / Regulagem,2,2026-11-03,0.4,0.4
+47974,Engrenagem de tração do roletes de entrada da mordaça envelopadora 02 saiu devido acúmulo de embalagem.,Concluída,Envelopadora 02 - Torfresma,Embalagem Primária,Tecnico_02,"Apoio à Produção, Emergencial Mecânica",Apoio à Produção,2,2026-11-03,0.5333,0.5333
+47975,Regulagem de pressão contadora 01 atuador travando.,Concluída,Contadora 01,Embalagem Secundária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-03,0.3167,0.3167
+47976,Ajuste e regulagem contadora 04 UAI,Concluída,Contadora 04,Embalagem Secundária,Tecnico_02,"Ajuste Técnico / Regulagem, Apoio à Produção",Ajuste Técnico / Regulagem,2,2026-11-03,1.1,1.1
+47977,Ajuste e regulagem do picote envelopadora 07 .,Concluída,Envelopadora 07 Ilapak,Embalagem Primária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-03,1.4833,1.4833
+47978,Troca da resistência do rolete aquecido envelopadora 01.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_02,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-03,0.6833,0.6833
+47979,Teste dos Motores que voltaram de reparo Externo,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_08,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-03,2.5,2.5
+47981,"Ligação, Aquecimento e Teste dos Coleiros",Concluída,Coleiros,Embalagem Secundária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-04,2.5,1.0
+47983,CheckList - Teste das Datadoras (Start),Concluída,DATadoras,Embalagem Primária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-04,3.0,6.3333
+47984,Túnel do Hamburguer - apoio a manutenção corretiva emergencial,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_09,Apoio a Manutenção,Apoio a Manutenção,1,2026-11-03,4.0,4.0
+47985,Enroscou a Esteira do Túnel de Hamburguer,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,"Tecnico_05, Tecnico_13, Tecnico_09, Tecnico_04, Tecnico_17, Tecnico_12",Emergencial Elétrica,Emergencial Elétrica,1,2026-11-03,8.3333,4.3333
+47986,Conserto da porta de entrada para a produção,Concluída,Barreira Sanitária,Barreira Sanitária,Tecnico_05,Predial,Predial,1,2026-11-04,1.0,1.0
+47987,Retirada de Insumos,Concluída,Retirada Insumos,Embalagem Primária e Secundária,Tecnico_07,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-04,0.3333,0.3333
+47988,Solda da gaiola danificada,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-03,2.0,2.0
+47989,Solda da gaiola danificada,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-04,2.0,2.0
+47990,Troca das esteiras para UAI envelopadora 05,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_02,Apoio à Produção,Apoio à Produção,1,2026-11-04,0.5667,0.5667
+47991,Troca das esteiras para UAI envelopadora 04,Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,Tecnico_02,Apoio à Produção,Apoio à Produção,1,2026-11-04,0.4333,0.4333
+47992,Ajuste contadora 04 UAI.,Concluída,Contadora 04,Embalagem Secundária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-04,1.6,1.6
+47993,Regulagem da rodada externa muito pesada motor entrando em alarme.,Concluída,Rotativo 03,Embalagem Primária,"Tecnico_02, Tecnico_03","Ajuste Técnico / Regulagem, Corretiva Planejada Mecânica",Ajuste Técnico / Regulagem,2,2026-11-04,0.9667,0.9667
+47994,Ajuste do disco interno do rotativo 07 atrito com o externo gerando alarme no motor.,Concluída,Rotativo 07,Embalagem Primária,Tecnico_02,"Ajuste Técnico / Regulagem, Corretiva Planejada Mecânica",Ajuste Técnico / Regulagem,2,2026-11-04,0.8167,0.8167
+47995,Troca do disco e cruzeta do moedor da linha de hambúrguer devido a falha no processo apoio a produção.,Concluída,Moedor Intermec 02 - Hambúrguer,Manipulação,"Tecnico_02, Tecnico_04",Apoio à Produção,Apoio à Produção,1,2026-11-04,1.6333,1.6333
+47996,Regulagem do disco externo - Rotativa 03,Concluída,Rotativo 03,Embalagem Primária,Tecnico_04,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-04,1.3333,1.3333
+47997,Porta da sala da lavadora de rolos danificada,Concluída,Sala de Higienização,Sala de Higienização,Tecnico_09,Predial,Predial,1,2026-11-04,0.8333,1.0
+47998,"Limpeza interna da envelopadora 03 ulma, que está na oficina externa",Concluída,Envelopadora 03 - Ulma,Embalagem Primária,Tecnico_09,Melhoria Contínua,Melhoria Contínua,1,2026-11-04,3.5,3.5
+47999,troca da ventosa - Falhando ao puxar caixas,Concluída,Encartuchadora 05,Embalagem Secundária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-04,1.0,1.0
+48000,troca conexão pneumática encartuchadora 2,Concluída,Encartuchadora 02,Embalagem Secundária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-04,0.1667,0.1667
+48001,Envelopadora 01: Falha na selagem na mordaça.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-04,0.25,0.25
+48003,Rotativo 07: Disco externo travado.,Concluída,Rotativo 07,Embalagem Primária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-03,0.3333,0.3333
+48004,Doca 01: Reposição do cabo de aço da porta da Doca 01.,Concluída,Doca Recebimento 01,Doca Recebimento 01,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-03,1.5,1.5
+48005,Rotativo 03: Disco externo travado.,Concluída,Rotativo 03,Embalagem Primária,Tecnico_01,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-03,0.1667,0.1667
+48006,Envelopadora 01: Falha na selagem da mordaça e quebrando hambúrguer.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-03,0.5,0.5
+48007,Contadora 03: Enrosco de hambúrguer no finger.,Concluída,Contadora 03,Embalagem Secundária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-03,0.5,0.5
+48008,Acompanhamento de produção,Concluída,Acompanhamento de Produção,Embalagem Primária e Secundária,Tecnico_01,"Apoio a Manutenção, Apoio à Produção",Apoio a Manutenção,2,2026-11-03,5.5,5.5
+48009,Acompanhamento de produção,Concluída,Acompanhamento de Produção,Embalagem Primária e Secundária,Tecnico_01,"Apoio à Produção, Apoio a Manutenção",Apoio à Produção,2,2026-11-04,3.0,3.0
+48010,Apoio a Produção,Concluída,Acompanhamento de Produção,"Manipulação, Embalagem Primária e Secundária",Tecnico_08,Apoio à Produção,Apoio à Produção,1,2026-11-04,3.0,3.0
+48011,"Encartuchadora 02 - falhando caixas, Ajuste na posição das ventosas e retirado vazamento",Concluída,Encartuchadora 02,Embalagem Secundária,Tecnico_08,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-04,1.15,1.15
+48012,"Encartuchadora 03 - Falha ao Encartuchar, Sensor as vezes não realizava a leitura do produto",Concluída,Encartuchadora 03,Embalagem Secundária,Tecnico_08,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-05,0.9,0.9
+48013,"Secagem das Resistência, Inspeção e Liberação das Envelopadoras para Produção",Concluída,Envelopadoras,Embalagem Primária,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-04,2.0,2.0
+48014,Encartuchadora 03: Falha no pistão empurrador de hambúrguer,Concluída,Encartuchadora 03,Embalagem Secundária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-04,0.1667,0.1667
+48015,Envelopadora 01: Tirante de ajuste espanado.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_01,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,1.5,1.5
+48016,"Ligação, Aquecimento e Teste dos Coleiros",Concluída,Coleiros,Embalagem Secundária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-05,2.5,1.3333
+48017,CheckList - Teste das Datadoras (Start),Concluída,Datadoras,Embalagem Primária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-05,3.0,6.3333
+48019,Limpeza do bico da pistola de cola - Encartuchadora 06,Concluída,Encartuchadora 06 - Transformer,Embalagem Secundária,Tecnico_04,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-05,0.5833,0.5833
+48020,Regulagem de ar nas flautas e Apoio ao Tecnico_13 - Encartuchadora 02,Concluída,Encartuchadora 02,Embalagem Secundária,Tecnico_04,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-05,1.3333,1.3333
+48021,Esticar esteira taliscada - Encartuchadora 03,Concluída,Encartuchadora 03,Embalagem Secundária,Tecnico_04,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-05,0.3333,0.3333
+48022,Ajustando esteira aceleradora (apoio ao Tecnico_10) - Contadora 07,Concluída,Contadora 07,Embalagem Primária,Tecnico_04,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,1.5,1.5
+48023,Startup da fábrica,Concluída,Startup de fábrica,"Manipulação, Embalagem Primária e Secundária",Tecnico_11,"Ajuste Técnico / Regulagem, Apoio à Produção",Ajuste Técnico / Regulagem,2,2026-11-05,2.0,2.0
+48024,Envelopadora 05 blocos aquecidos.,Concluída,5.3-Conjunto de Blocos de Selagem-ENV05,Embalagem Primária,Tecnico_11,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-05,0.1167,0.1167
+48025,Limpeza das Ventosas dos Robôs Paletizadores,Concluída,Robôs Paletizadores,Embalagem Secundária,Tecnico_03,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-05,1.5,12.0
+48026,Apoio a produção,Concluída,Acompanhamento de Produção,Embalagem Primária e Secundária,Tecnico_11,"Ajuste Técnico / Regulagem, Apoio à Produção, Inspeção Elétrica",Ajuste Técnico / Regulagem,3,2026-11-05,5.0,5.0
+48027,Deslocamento e religado as resistências das mordaça,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_11,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-05,0.3333,0.3333
+48028,Rotativo 01 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 01,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.5,0.0
+48029,Rotativo 02 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 02,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.3333,0.0
+48030,Rotativo 03 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 03,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.3333,0.0
+48031,Rotativo 04 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 04,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.3333,0.0
+48032,Rotativo 05 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 05,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.3333,0.0
+48033,Rotativo 06 - Lubrificação do Rolamentos do Rolete de Apoio,Em Aberto,Rotativo 06,Embalagem Primária,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-06,0.3333,0.0
+48035,Verificação de rolamentos rolete guias laterais,Concluída,Misturador da Soja - Tipo Pá,Sala de Soja,Tecnico_10,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-05,1.0,1.0
+48036,Misturador de Soja - Melhoria no esticador da corrente,Em Aberto,Misturador da Soja - Tipo Pá,Sala de Soja,Tecnico_12,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-05,2.0,0.0
+48037,Envelopadora 05 - Verificação da transmissão,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_10,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-05,1.0,1.0
+48038,Envelopadora 04- Verificação da transmissão,Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,Tecnico_10,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-05,1.0,1.0
+48039,"Transmissão dos Rotativos, Verificação das polias, correias, roletes e guias",Concluída,Rotativos,Embalagem Primária,Tecnico_10,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-05,1.0,1.0
+48040,Toca da Bomba de vácuo da formadora marel,Concluída,Formadora de Hambúrguer - Marel TRP 700,Manipulação,Tecnico_10,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,1.5,1.5
+48041,Limpeza do patio,Concluída,Pátio da Fábrica,Predial,Tecnico_09,Predial,Predial,1,2026-11-05,3.3333,3.3333
+48042,Acompanhamento de produção - Encartuchadora 05,Concluída,Encartuchadora 05,Embalagem Secundária,Tecnico_04,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-06,2.0,2.0
+48043,Substituição do tirante de regulagem da mordaça e acoplamento do eixo da mordaça que quebrou ambas peças - envelopadora 01,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,"Tecnico_04, Tecnico_10",Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,7.3333,7.3333
+48044,Esteira caracol travou - Rotativo 06,Concluída,Rotativo 06,Embalagem Primária,Tecnico_04,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,0.3333,0.3333
+48045,Esteira taliscada saiu fora de posição - Encartuchadora 04,Concluída,Encartuchadora 04,Embalagem Secundária,Tecnico_04,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-05,0.3333,0.3333
+48046,Placas de orientação de qualidade,Concluída,Fábrica,Predial,Tecnico_09,Melhoria Contínua,Melhoria Contínua,1,2026-11-05,2.0,2.0
+48047,Envelopadora 01 - Drive da Roda Estrela com Falha,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_08,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-05,2.2667,2.2667
+48048,Envelopadora 02 - Rolete Aquecido,Concluída,Envelopadora 02 - Torfresma,Embalagem Primária,Tecnico_08,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-05,1.5,1.5
+48049,Troca da esteira contadora 07 .,Concluída,Contadora 07,Embalagem Primária,Tecnico_02,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-05,2.6167,2.6167
+48050,Troca das mordaça PEAD para BOPP envelopadeira 02.,Concluída,Envelopadora 02 - Torfresma,Embalagem Primária,Tecnico_02,"Ajuste Técnico / Regulagem, Apoio à Produção",Ajuste Técnico / Regulagem,2,2026-11-05,1.2,1.2
+48051,Recolocado o Cabo de aço de sustentação da porta de recebimento doca 01.,Concluída,Doca Recebimento 01,Doca Recebimento 01,Tecnico_02,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-05,1.3833,1.3833
+48052,Ajuste e regulagem do fechador de orelha encartuchadora 02 .,Concluída,Encartuchadora 02,Embalagem Secundária,Tecnico_02,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-05,0.8167,0.8167
+48053,Acompanhamento e apoio a operação.,Concluída,Acompanhamento de Produção,Embalagem Primária,Tecnico_02,Apoio à Produção,Apoio à Produção,1,2026-11-05,1.2167,1.2167
+48054,Apoio e acompanhamento a a operação embalagem secundária.,Concluída,Acompanhamento de Produção,Embalagem Secundária,Tecnico_02,"Ajuste Técnico / Regulagem, Apoio à Produção",Ajuste Técnico / Regulagem,2,2026-11-05,1.55,1.55
+48055,Degelo do Túnel de Congelamento de Almondega,Concluída,Túnel de Congelamento Almôndega,Manipulação,Tecnico_01,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-05,0.1667,1.0
+48056,Degelo do Túnel de Congelamento de Hambúrguer e Almondega,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_03,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-05,0.5,2.0
+48057,Túnel de Hambúrguer - Acompanhamento,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_08,Inspeção Elétrica,Inspeção Elétrica,1,2026-11-05,2.0,2.0
+48058,Revisão Preventiva da Esteira de Saída - Envelopadora 04,Em Aberto,Envelopadora 04 - Ilapak,Embalagem Primária,,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-06,3.5,0.0
+48059,Revisão Preventiva da Esteira de Saída  - Envelopadora 02,Em Aberto,Envelopadora 02 - Torfresma,Embalagem Primária,,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-06,3.5,0.0
+48060,Limpeza dos Evaporadores Climatização - Manipulação,Em Aberto,Manipulação,Manipulação,Tecnico_15,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-06,3.0,0.0
+48061,Envelopadora 02: Rasgando embalagem na selagem inferior.,Concluída,Envelopadora 02 - Torfresma,Embalagem Primária,Tecnico_01,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-05,5.0,5.0
+48062,Acompanhamento de produção,Concluída,Acompanhamento de Produção,Embalagem Primária e Secundária,Tecnico_01,Apoio à Produção,Apoio à Produção,1,2026-11-05,3.0,3.0
+48063,"Ligação, Aquecimento e Teste dos Coleiros",Concluída,Coleiros,Embalagem Secundária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-06,2.5,1.3333
+48064,CheckList - Teste das Datadoras (Start),Concluída,Datadoras,Embalagem Primária,Tecnico_07,Apoio à Produção,Apoio à Produção,1,2026-11-06,3.0,6.3333
+48065,Secagem  das  resistência,Concluída,Embalagem Primária,Embalagem Primária,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-06,2.0,2.0
+48066,Inspecionar proteção  dos motores,Concluída,Fábrica,Predial,Tecnico_06,Inspeção Elétrica,Inspeção Elétrica,1,2026-11-06,1.0,1.0
+48067,Recolhimento dos compressor de amônia,Concluída,Amônia sala de Maquina 01 e 02,Amônia sala de Maquina 01 e 02,Tecnico_06,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-06,1.0,1.0
+48068,Calibração  das balanças,Concluída,Manipulação,Manipulação,Tecnico_06,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-06,1.1667,1.1667
+48069,Instalação da bomba de vácuo na vemag,Concluída,Embutideira VEMAG HP10E - HP30E,Manipulação,Tecnico_06,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-06,1.0,1.0
+48070,Ligar  os compressor de amônia,Concluída,Amônia sala de Maquina 01 e 02,Amônia sala de Maquina 01 e 02,Tecnico_06,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-06,1.5,1.5
+48071,Retirada de Insumos.,Concluída,Embalagem Primária e Secundária,Embalagem Primária e Secundária,Tecnico_07,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-06,0.25,0.25
+48072,Encartuchadeira 05 - Botão de emergência solto,Concluída,Esteira Saída - Encartuchadeira 05,Embalagem Secundária,Tecnico_14,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-06,0.0833,0.0833
+48073,Envelopadora 01 - Estava com agua no servo motor dando falha de igbt,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_14,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-06,0.5,0.5
+48074,Conserto do Carrinho de Apoio da Produção,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-06,2.0,2.0
+48075,Conserto Gaiola para a Produção,Concluída,Oficina Mecânica Externa,Oficina Mecânica Externa,Tecnico_05,Caldeiraria,Caldeiraria,1,2026-11-06,7.3333,7.3333
+48080,Rotativos 01 a 07 – Inspeção dos Motoredutores dos Discos Externo e Interno,Concluída,Rotativo 1 a 7,Embalagem Primária,"Tecnico_01, Tecnico_12, Tecnico_10",Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,6.0,6.0
+48081,Manipulação – Inspecionar Motoredutores e Realizar Troca de Óleo Lubrificante,Em Aberto,Manipulação,Manipulação,Tecnico_03,Lubrificação,Lubrificação,1,2026-11-07,7.0,0.0
+48082,Envelopadora 01 - Inspecionar Acionamento da Mordaça,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,"Tecnico_02, Tecnico_04",Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-07,6.0,15.0
+48083,Inspeção Túnel de Congelamento Hambúrguer e Almôndega,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,"Tecnico_05, Tecnico_13, Tecnico_09, Tecnico_12",Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,6.0,14.6667
+48084,Túnel de Ventilação Hamburguer – Medição da Resistência Ôhmica dos Enrolamentos do Motor,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_06,Preditiva Elétrica,Preditiva Elétrica,1,2026-11-07,0.8333,4.0
+48085,Túnel de Ventilação Hamburguer – Trocar cabo elétrico motor inferior (tambor) do giro freezer,Em Aberto,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_08,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-07,3.0,0.0
+48086,"Moedor de Hamburguer - Eixo e faca danificada, Trocar semi eixo e suporte da faca",Em Aberto,Moedor Intermec 02 - Hambúrguer,Manipulação,Tecnico_12,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-07,3.5,0.0
+48088,Misturador Soja - Organização cabo de alimentação e Retirar cabo e substituir borne oxidado,Concluída,Misturador da Soja - Tipo Pá,Sala de Soja,"Tecnico_14, Tecnico_11",Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-07,5.0,7.3333
+48090,"Túnel Congelamento - Verificar conectores das câmeras de vídeo, Verificar se há agua e oxidação nos conectores.",Em Aberto,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_06,Inspeção Elétrica,Inspeção Elétrica,1,2026-11-07,2.0,0.0
+48091,Placa de orientação da fábrica segunda parte,Concluída,Fábrica,Predial,Tecnico_09,Melhoria Contínua,Melhoria Contínua,1,2026-11-06,2.5,2.5
+48092,Inspeção e Lubrificação do Misturador 02 - Hambúrguer,Em Aberto,Misturador 02 - Hambúrguer,Manipulação,Tecnico_03,"Inspeção Mecânica, Lubrificação",Inspeção Mecânica,2,2026-11-06,1.0,0.0
+48093,Regulagem geral da mordaça - Envelopadora 07,Concluída,Envelopadora 07 Ilapak,Embalagem Primária,Tecnico_04,"Emergencial Mecânica, Ajuste Técnico / Regulagem",Emergencial Mecânica,2,2026-11-06,3.3333,3.3333
+48094,Apoio a produção,Concluída,Checkweigher Linha 04,Embalagem Secundária,"Tecnico_13, Tecnico_04, Tecnico_10",Apoio à Produção,Apoio à Produção,1,2026-11-06,2.6667,2.6667
+48095,Mangueira de ar rachada - Encartuchadora 02,Concluída,Encartuchadora 02,Embalagem Secundária,Tecnico_04,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-06,0.3333,0.3333
+48096,Envelopadora 05- Troca das Resistências  da Mordaça Inferior queima por curto circuito,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_08,Emergencial Elétrica,Emergencial Elétrica,1,2026-11-06,1.1833,1.1833
+48097,Envelopadora 4 - Reaperto do Acoplamentos do Carro,Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,"Tecnico_13, Tecnico_08",Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,0.5333,0.5333
+48098,Envelopadora 01:  Ajuste na altura da mordaça devido falha no corte.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,1.0,1.0
+48099,Inspeção e Lubrificação Acumulador Com Rosca Transportadora RTAW01 - Hambúrguer,Em Aberto,Acumulador Com Rosca Transportadora RTAW01 - Hambúrguer,Manipulação,Tecnico_03,"Inspeção Mecânica, Lubrificação",Inspeção Mecânica,2,2026-11-06,0.8333,0.0
+48100,Degelo do Túnel de Congelamento de Hambúrguer e Almondega,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_03,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-06,0.5,1.0
+48102,"Secagem das Resistência, Inspeção e Liberação das Envelopadoras para Produção",Concluída,Envelopadoras,Embalagem Primária,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-06,2.0,2.0
+48103,Megar Motor do Túnel de Congelamento de Almôndega e do Recolhedor,Em Aberto,Túnel de Congelamento Almôndega,Manipulação,,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-07,1.0,0.0
+48104,Revisar Bloco dos Roletes de Saída - Envelopadora 04,Em Aberto,Envelopadora 04 - Ilapak,Embalagem Primária,,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-07,3.5,0.0
+48105,"Envelopadora 04: Falha na selagem.
+Ajuste na altura da mordaça.",Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,Tecnico_01,Emergencial Mecânica,Emergencial Mecânica,1,2026-11-06,1.0,1.0
+48106,Envelopadora 04: Alinhamento da esteira de saída da envelopadora.,Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,0.3333,0.3333
+48107,Envelopadora 05: Alinhamento da esteira de saída da envelopadora.,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,0.3333,0.3333
+48108,Envelopadora 04: Corrente de arraste fora de posição.,Concluída,Envelopadora 04 - Ilapak,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,1.0,1.0
+48109,Envelopadora 01: Corrente de arraste fora de posição.,Concluída,Envelopadora 01 - Ilapak,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,1.0,1.0
+48110,Envelopadora 03: Falha na selagem inferior (rolete aquecido).,Concluída,Envelopadora 03 - Ulma,Embalagem Primária,Tecnico_01,Ajuste Técnico / Regulagem,Ajuste Técnico / Regulagem,1,2026-11-06,1.0,1.0
+48111,Acompanhamento de produção,Concluída,Acompanhamento de Produção,Embalagem Primária e Secundária,Tecnico_01,"Apoio à Produção, Apoio a Manutenção",Apoio à Produção,2,2026-11-06,3.0,3.0
+48112,Drenar o Óleo do Porquinho Hambúrguer,Em Aberto,Compressor Amônia Parafuso - Hambúrguer,Amônia sala de Maquina 01 e 02,Tecnico_15,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-07,2.0,0.0
+48113,Retirado das tampa das rotativas 1 até a 7,Concluída,Rotativo 1 a 7,Embalagem Primária,Tecnico_03,Apoio à Produção,Apoio à Produção,1,2026-11-07,2.0,2.0
+48114,Afiação dos disco e troca de faca,Concluída,Afiação do Disco,Manipulação,Tecnico_03,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-07,2.0,2.0
+48115,Lavagem do rolo - Acompanhado lavagem do rolo 56 e do 90 e 120 gramas,Concluída,Lavadora de Rolos - Cleaning System TRP 700,Sala de Higienização,Tecnico_03,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,6.0,6.0
+48116,Proteção dos motores,Concluída,Fábrica,Predial,Tecnico_03,Melhoria Contínua,Melhoria Contínua,1,2026-11-07,1.0,1.0
+48117,Recolhimento dos compressor de  amônia.,Concluída,Amônia sala de Maquina 01 e 02,Amônia sala de Maquina 01 e 02,Tecnico_03,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-07,1.0,1.0
+48118,Revisão Preventiva da Esteira de Saída - Envelopadora 05,Em Aberto,Envelopadora 05 - Ilapak,Embalagem Primária,,Preventiva Mecânica,Preventiva Mecânica,1,2026-11-07,3.5,0.0
+48119,Envelopadora 05 - Troca dos rolamentos da esteira de saída,Em Aberto,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_12,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-07,0.3333,0.0
+48120,Rotativos 06 – Inspeção nos Roletes de Apoio,Concluída,Rotativo 06,Embalagem Primária,Tecnico_01,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,2.0,2.0
+48121,Rotativos 05 – Inspeção nos Roletes de Apoio,Concluída,Rotativo 05,Embalagem Primária,Tecnico_01,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,2.0,3.0
+48122,Rotativo 04 – Inspeção nos Roletes de Apoio,Concluída,Rotativo 04,Embalagem Primária,Tecnico_01,Inspeção Mecânica,Inspeção Mecânica,1,2026-11-07,2.0,4.0
+48123,Envelopadora 05- Reorganizando Cabos,Concluída,Envelopadora 05 - Ilapak,Embalagem Primária,Tecnico_08,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-07,0.75,0.75
+48124,"Datadoras e Coleiros, preventiva.",Concluída,Datadoras e Coleiros,Embalagem Primária e Secundária,Tecnico_07,Corretiva Planejada Mecânica,Corretiva Planejada Mecânica,1,2026-11-07,7.3333,7.3333
+48125,Inspeção e Lubrificação Rosca Helicoidal Alimenta Moedor - Hambúrguer,Em Aberto,Rosca Helicoidal Alimenta Moedor - Hambúrguer,Manipulação,"Tecnico_18, Tecnico_03","Inspeção Mecânica, Lubrificação",Inspeção Mecânica,2,2026-11-07,0.8333,0.0
+48126,Inspeção e Lubrificação do Moedor Intermec 02 - Hambúrguer,Em Aberto,Moedor Intermec 02 - Hambúrguer,Manipulação,Tecnico_03,"Inspeção Mecânica, Lubrificação",Inspeção Mecânica,2,2026-11-07,1.5,0.0
+48127,Revisão das Seladoras Vertical e Horizontal (USINOX),Em Aberto,Empacotadora Epupa - Usinox,Embalagem Primária,Tecnico_08,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-07,2.0,0.0
+48128,Realizar Calibração da Balança do Misturador da Soja,Concluída,Balança do Misturador de Soja,Sala de Soja,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-07,0.3333,0.4167
+48129,Degelo do Túnel de Congelamento de Hambúrguer e Almondega,Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_03,Preventiva Refrigeração,Preventiva Refrigeração,1,2026-11-07,0.5,1.0
+48130,Realizar Calibração da Balança do Misturador da Almondegas,Concluída,Misturador 02 - Almondega,Manipulação,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-07,0.3333,0.4167
+48131,Realizar Calibração da Balança do Misturador do Hambúrguer,Concluída,Misturador 01 - Hambúrguer,Manipulação,Tecnico_06,Preventiva Elétrica,Preventiva Elétrica,1,2026-11-07,0.3333,0.4167
+48157,"Túnel de hambúrguer: Adicionado um cartão de saída analógica ao CLP do túnel, restabelecendo a possibilidade de controle por sinal analógico.",Concluída,Túnel de Congelamento Hambúrguer,Manipulação,Tecnico_13,Corretiva Planejada Elétrica,Corretiva Planejada Elétrica,1,2026-11-07,7.0,7.0
