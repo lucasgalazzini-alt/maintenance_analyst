@@ -46,7 +46,7 @@ logo no começo. Isso é bom.
 - `if faltando: raise SystemExit(...)` — se faltar, para tudo.
   Melhor parar com erro claro do que gerar KPI errado.
 
-**Resultado esperado:** `Linhas lidas: 170`.
+**Resultado esperado:** `Linhas lidas: 546`.
 
 ## Bloco 2 — TRANSFORM: limpar (linhas 16 a 28)
 
@@ -69,13 +69,20 @@ logo no começo. Isso é bom.
 ### Data
 - `pd.to_datetime(df["Data de Vencimento"], format="%d/%m/%Y")` —
   transforma o texto `07/11/2026` em data de verdade.
+- No export de novembro o formato mudou para `AAAA-MM-DD HH:MM`
+  (`2026-11-30 23:59`). Por isso o código tenta o formato antigo
+  primeiro e, para o que sobrar (exceto `-`), o formato novo.
 - `.dt.date` — fica só a data, sem hora.
+- `-` vira data vazia e entra na validação (117 OS na amostra).
 
 ### Horas
 - Função `horas_para_decimal("07:30:00")` devolve `7.5`.
   - `split(":")` quebra em `["07", "30", "00"]`.
   - Horas + minutos/60 + segundos/3600.
 - `.map(horas_para_decimal)` — aplica essa função em cada linha.
+- Se o valor for `-` (hora ausente), a função devolve `0.0` e a
+  validação conta quantas linhas estavam assim (373 estimadas e
+  96 apontadas na amostra). Sem esse tratamento, `int("-")` quebraria.
 
 **Por que converter?** Texto `07:30:00` não soma. Número `7.5` soma.
 
@@ -98,10 +105,10 @@ logo no começo. Isso é bom.
 - `kpis = {...}` — guarda tudo num dicionário: chave e valor.
 
 **Números que têm que bater:**
-- Total: 170
-- Concluídas: 136 (80,0%)
-- Horas estimadas: 339,63h
-- Horas apontadas: 303,9h
+- Total: 546
+- Concluídas: 446 (81,7%)
+- Horas estimadas: 357,02h
+- Horas apontadas: 1025,79h
 
 Se bater, o pipeline leu os mesmos dados que você tratava na mão.
 
@@ -115,7 +122,7 @@ Se bater, o pipeline leu os mesmos dados que você tratava na mão.
   `index=False` = não salva o número da linha do pandas.
 - `.explode("categorias_lista")` — uma OS com 2 categorias vira 2 linhas.
   É assim que se conta categoria sem errar o total.
-  170 OS viram 188 linhas nessa tabela.
+  546 OS viram 646 linhas nessa tabela.
 - `json.dumps(kpis, indent=2)` — salva os KPIs em JSON, bonitinho.
 - `print("Pronto! ...")` — confirma que rodou até o fim.
 
@@ -125,7 +132,7 @@ Se bater, o pipeline leu os mesmos dados que você tratava na mão.
 - **dtype:** tipo do dado. `str` = texto, `int` = inteiro, `float` = decimal.
 - **NaN / vazio:** dado ausente. A gente trata, não ignora escondido.
 - **Chave:** coluna que identifica a linha. Aqui é o ID.
-- **Dicionário:** `{"total": 170}`. Chave à esquerda, valor à direita.
+- **Dicionário:** `{"total": 546}`. Chave à esquerda, valor à direita.
 - **Função:** bloco com nome que recebe algo e devolve algo.
   Ex: `horas_para_decimal("07:30:00")` devolve `7.5`.
 

@@ -3,13 +3,19 @@ Testes de qualidade — Manutenção (Aula 3)
 Python puro, sem pytest obrigatório.
 Como rodar:  python3 tests/test_pipeline.py
 
-O que cada teste verifica (tudo na AMOSTRA anonimizada):
-  1. total de OS = 170
+O que cada teste verifica (tudo na AMOSTRA anonimizada, v1.1):
+  1. total de OS = 546
   2. nenhum ID duplicado
-  3. nenhuma data de vencimento inválida
+  3. 117 OS sem data de vencimento ("-") — dado ausente, não erro:
+     o teste conta as 117 em vez de exigir zero
   4. horas estimadas e apontadas >= 0
-  5. taxa de conclusão = 80,0%
+  5. taxa de conclusão = 81,7%
+  5b. horas estimadas = 357,02h e apontadas = 1025,79h
+  5c. validação do pipeline: 36 sem responsável, 373 sem horas
+      estimadas ("-"), 96 sem horas apontadas ("-")
   6. amostra anonimizada: Responsáveis só Tecnico_NN ou vazio, sem nome da empresa
+  6b. arquivo bruto com 546 linhas e sem nomes reais
+  7. tabela explodida com 646 linhas (99 OS com mais de uma categoria)
 
 Se um teste falhar, o script mostra qual e para com erro.
 Se todos passarem, mostra "TODOS OS TESTES PASSARAM".
@@ -24,6 +30,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SAMPLE_CSV = PROJECT_ROOT / "data" / "sample" / "os_limpo_amostra.csv"
+SAMPLE_CAT = PROJECT_ROOT / "data" / "sample" / "os_categorias_amostra.csv"
 SAMPLE_KPIS = PROJECT_ROOT / "data" / "sample" / "kpis_amostra.json"
 SAMPLE_RAW = PROJECT_ROOT / "data" / "sample" / "raw_amostra_anonimizada.txt"
 
@@ -53,18 +60,24 @@ def main():
     with open(SAMPLE_KPIS, encoding="utf-8") as f:
         kpis = json.load(f)
 
+    validacao = kpis["validacao"]
+
     # 1. Total de OS
-    testar("total de OS = 170", len(linhas) == 170, f"encontrado: {len(linhas)}")
+    testar("total de OS = 546", len(linhas) == 546, f"encontrado: {len(linhas)}")
 
     # 2. Nenhum ID duplicado
     ids = [l["ID"] for l in linhas]
     testar("nenhum ID duplicado", len(ids) == len(set(ids)),
            f"total: {len(ids)}, únicos: {len(set(ids))}")
 
-    # 3. Nenhuma data inválida (o campo vem vazio quando a data não é válida)
-    datas_invalidas = [l["ID"] for l in linhas if not l["data_vencimento"].strip()]
-    testar("nenhuma data de vencimento inválida", not datas_invalidas,
-           f"IDs com data inválida: {datas_invalidas[:5]}")
+    # 3. Datas ausentes: 117 OS têm Data de Vencimento "-" no Tractian.
+    #    Isso não é erro do pipeline: a data vira vazia e entra na
+    #    validação. O teste conta as 117 em vez de exigir zero.
+    datas_ausentes = [l["ID"] for l in linhas if not l["data_vencimento"].strip()]
+    testar("117 OS sem data de vencimento ('-')", len(datas_ausentes) == 117,
+           f"encontrado: {len(datas_ausentes)}")
+    testar("validação conta 117 datas inválidas", validacao["datas_invalidas"] == 117,
+           f"encontrado: {validacao['datas_invalidas']}")
 
     # 4. Horas >= 0
     horas_negativas = [
@@ -74,15 +87,25 @@ def main():
     testar("horas estimadas e apontadas >= 0", not horas_negativas,
            f"IDs com hora negativa: {horas_negativas[:5]}")
 
-    # 5. Taxa de conclusão = 80,0%
-    testar("taxa de conclusão = 80,0%", kpis["taxa_conclusao_pct"] == 80.0,
+    # 5. Taxa de conclusão = 81,7%
+    testar("taxa de conclusão = 81,7%", kpis["taxa_conclusao_pct"] == 81.7,
            f"encontrado: {kpis['taxa_conclusao_pct']}%")
 
     # 5b. Totais de horas conferem
-    testar("horas estimadas = 339,63h", kpis["horas_estimadas_total"] == 339.63,
+    testar("horas estimadas = 357,02h", kpis["horas_estimadas_total"] == 357.02,
            f"encontrado: {kpis['horas_estimadas_total']}")
-    testar("horas apontadas = 303,9h", kpis["horas_apontadas_total"] == 303.9,
+    testar("horas apontadas = 1025,79h", kpis["horas_apontadas_total"] == 1025.79,
            f"encontrado: {kpis['horas_apontadas_total']}")
+
+    # 5c. Horas e responsáveis ausentes ("-") contados, não escondidos.
+    #     "-" em horas vira 0.0 no total; a contagem mostra quantas
+    #     linhas não tinham o valor no arquivo original.
+    testar("36 OS sem responsável", validacao["sem_responsavel"] == 36,
+           f"encontrado: {validacao['sem_responsavel']}")
+    testar("373 OS sem horas estimadas ('-')", validacao["sem_horas_estimadas"] == 373,
+           f"encontrado: {validacao['sem_horas_estimadas']}")
+    testar("96 OS sem horas apontadas ('-')", validacao["sem_horas_apontadas"] == 96,
+           f"encontrado: {validacao['sem_horas_apontadas']}")
 
     # 6. Anonimização: cada nome em Responsáveis é Tecnico_NN ou vazio.
     # O campo pode ter vários técnicos separados por vírgula, por isso
@@ -100,7 +123,7 @@ def main():
     #    cada Responsáveis tem que ser Tecnico_NN, "-" ou vazio.
     #    Isso prova que nenhum nome real vazou para a amostra.
     #    Atenção: NÃO dá para ler o arquivo bruto com split de linhas,
-    #    porque 1 título contém quebra de linha dentro das aspas.
+    #    porque 5 títulos contêm quebra de linha dentro das aspas.
     #    Por isso usamos o módulo csv, que respeita as aspas.
     texto_raw = SAMPLE_RAW.read_bytes().decode("utf-16", errors="ignore")
     leitor = csv.reader(io.StringIO(texto_raw), delimiter="\t")
@@ -115,10 +138,17 @@ def main():
         for nome in [n.strip() for n in partes[idx_resp].split(",")]:
             if nome and nome != "-" and not padrao.match(nome):
                 fora_do_padrao_raw.add(nome)
-    testar("arquivo bruto tem 170 linhas", total_raw == 170,
+    testar("arquivo bruto tem 546 linhas", total_raw == 546,
            f"encontrado: {total_raw}")
     testar("arquivo bruto sem nomes reais", not fora_do_padrao_raw,
            f"fora do padrão: {sorted(fora_do_padrao_raw)[:5]}")
+
+    # 7. Tabela explodida: 546 OS viram 646 linhas (99 OS com mais
+    #    de uma categoria: 98 com 2 e 1 com 3).
+    with open(SAMPLE_CAT, encoding="utf-8") as f:
+        linhas_cat = list(csv.DictReader(f))
+    testar("tabela explodida tem 646 linhas", len(linhas_cat) == 646,
+           f"encontrado: {len(linhas_cat)}")
 
     print()
     if FALHAS:

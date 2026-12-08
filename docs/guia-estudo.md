@@ -14,7 +14,7 @@ Exemplos usam a amostra anonimizada (`Tecnico_01`, etc.).
 - **Código:** `src/pipeline_estudo.py` (versão comentada) e
   `src/pipeline.py` (versão de produção).
 - **Exercício:** rode `python3 src/pipeline_estudo.py` e confira os 4
-  números: 170 OS, 136 concluídas (80,0%), 339,63h estimadas, 303,9h
+  números: 546 OS, 446 concluídas (81,7%), 357,02h estimadas, 1025,79h
   apontadas. Depois abra `data/processed/os_limpo.csv` e ache uma OS
   com 2 categorias. Veja como ela aparece em `os_categorias.csv`.
 - **Aprendeu se:** conseguir explicar, sem olhar, por que hora vira
@@ -58,7 +58,7 @@ Exemplos usam a amostra anonimizada (`Tecnico_01`, etc.).
   conclusão por dia. Compare (b) com a contagem por categoria
   principal e explique a diferença.
 - **Aprendeu se:** conseguir escrever um `JOIN` + `GROUP BY` sem copiar,
-  e explicar por que o total por categoria na ponte soma 188, não 170.
+  e explicar por que o total por categoria na ponte soma 646, não 546.
 
 ## Aula 5 — GitHub e README
 

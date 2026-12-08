@@ -10,9 +10,13 @@ O que este script faz, em 3 etapas clássicas de Engenharia de Dados:
    explicitamente encoding='utf-16' e sep='\t'.
 
 2. TRANSFORM (Transformar / Limpar)
-   - Converte Data de Vencimento (DD/MM/AAAA) para data de verdade
+   - Converte Data de Vencimento para data de verdade. O Tractian mudou
+     o formato no export de novembro: antes DD/MM/AAAA ("07/11/2026"),
+     agora AAAA-MM-DD HH:MM ("2026-11-30 23:59"). O pipeline aceita os
+     dois; a hora é descartada. "-" vira data ausente e entra na validação.
    - Converte Horas Estimadas/Apontadas (HH:MM:SS) para horas decimais
      Ex: 07:00:00 -> 7.0 | 00:25:00 -> 0.42
+     "-" vira 0.0 e entra na validação como hora ausente (sem_horas_*).
    - Normaliza Status, Ativo, Local e Responsáveis
    - Responsável "-" vira vazio (dado ausente, não um técnico chamado "-")
    - Categoria pode ter vários valores separados por vírgula.
@@ -121,10 +125,20 @@ def main() -> None:
     # Responsável "-" não é um técnico, é dado ausente
     df.loc[df["Responsáveis"] == "-", "Responsáveis"] = ""
 
-    # Data DD/MM/AAAA -> data
-    df["data_vencimento"] = pd.to_datetime(
+    # Data de vencimento: dois formatos do Tractian.
+    # Antes: DD/MM/AAAA ("07/11/2026"). No export de novembro:
+    # AAAA-MM-DD HH:MM ("2026-11-30 23:59"). Tentamos o antigo
+    # primeiro e, para o que sobrar (exceto "-"), o novo.
+    # A hora é descartada (.dt.date) e "-" vira data ausente.
+    datas = pd.to_datetime(
         df["Data de Vencimento"], format="%d/%m/%Y", errors="coerce"
-    ).dt.date
+    )
+    sem_formato_antigo = datas.isna() & ~df["Data de Vencimento"].str.strip().isin(["-", ""])
+    datas.loc[sem_formato_antigo] = pd.to_datetime(
+        df.loc[sem_formato_antigo, "Data de Vencimento"],
+        format="%Y-%m-%d %H:%M", errors="coerce",
+    )
+    df["data_vencimento"] = datas.dt.date
 
     # Horas HH:MM:SS -> decimal
     df["horas_estimadas"] = df["Total de Horas Estimadas"].map(horas_para_decimal)
@@ -145,6 +159,12 @@ def main() -> None:
         "datas_invalidas": int(df["data_vencimento"].isna().sum()),
         "sem_responsavel": int((df["Responsáveis"] == "").sum()),
         "sem_categoria": int((df["Categoria"] == "").sum()),
+        # "-" em horas não é zero de verdade, é hora ausente. O total
+        # soma 0.0 para essas linhas; a contagem abaixo deixa isso visível.
+        "sem_horas_estimadas": int(df["Total de Horas Estimadas"].map(
+            lambda v: str(v).strip() in ("-", "")).sum()),
+        "sem_horas_apontadas": int(df["Total de Horas Apontadas"].map(
+            lambda v: str(v).strip() in ("-", "")).sum()),
         "horas_estimadas_negativas": int((df["horas_estimadas"] < 0).sum()),
         "horas_apontadas_negativas": int((df["horas_apontadas"] < 0).sum()),
     }
@@ -153,10 +173,14 @@ def main() -> None:
     print("[3/4] KPIs — calculando a partir dos dados limpos (não de número fixo)...")
     total = len(df)
     concluidas = int((df["Status"] == "Concluída").sum())
+    # Período: só as datas válidas contam para min/max. Com 117 OS sem
+    # data de vencimento, min() direto na coluna quebra (mistura data
+    # com vazio), por isso filtramos as válidas antes.
+    datas_validas = df["data_vencimento"].dropna()
     kpis = {
         "periodo": {
-            "data_min": str(df["data_vencimento"].min()),
-            "data_max": str(df["data_vencimento"].max()),
+            "data_min": str(datas_validas.min()) if len(datas_validas) else "",
+            "data_max": str(datas_validas.max()) if len(datas_validas) else "",
             "total_os": total,
         },
         "status": df["Status"].value_counts().to_dict(),

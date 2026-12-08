@@ -17,8 +17,8 @@ mesmos dados, com as mesmas regras.
 
 - Origem: Tractian (export de ordens de serviço)
 - Formato original: `.txt`, UTF-16, separado por TAB
-- Período da amostra pública: 1 a 7 de novembro de 2026
-- Amostra pública: 170 ordens de serviço
+- Período da amostra pública: novembro de 2026 (arquivo `NOVEMBRO.csv`)
+- Amostra pública: 546 ordens de serviço
 - Colunas: ID, Título, Status, Ativo, Local, Responsáveis, Categoria,
   Data de Vencimento, Total de Horas Estimadas, Total de Horas Apontadas
 
@@ -121,22 +121,49 @@ nada: `kpis_amostra.json`, `os_limpo_amostra.csv` e
 
 Dicionário completo em [docs/dicionario-dados.md](docs/dicionario-dados.md).
 
-## KPIs validados (amostra, 1 a 7 de novembro de 2026)
+## KPIs validados (amostra, novembro de 2026)
 
 | KPI | Valor |
 |---|---|
-| Total de OS | 170 |
-| Concluídas | 136 (80,0%) |
-| Em Aberto | 31 (18,2%) |
-| Em Espera | 2 (1,2%) |
-| Em Progresso | 1 (0,6%) |
-| Horas estimadas | 339,63 h |
-| Horas apontadas | 303,90 h |
+| Total de OS | 546 |
+| Concluídas | 446 (81,7%) |
+| Em Aberto | 93 (17,0%) |
+| Em Espera | 2 (0,4%) |
+| Em Progresso | 5 (0,9%) |
+| Horas estimadas | 357,02 h |
+| Horas apontadas | 1025,79 h |
 
 Validação: os mesmos totais saem do pipeline com o arquivo real e
 com a amostra anonimizada. Os testes em `tests/test_pipeline.py`
 conferem total, duplicatas, datas, horas, taxa de conclusão e
 anonimização.
+
+## O que a amostra nova tem de diferente (v1.1)
+
+A v1.0 usava 1 a 7 de novembro (170 OS). A v1.1 usa o export de
+novembro inteiro (546 OS). O arquivo novo não é só a amostra antiga
+maior: 8 OS da v1.0 não estão mais no export, e o Tractian mudou
+algumas coisas no formato. Nada disso foi escondido — está tudo
+contado na validação do `kpis.json`:
+
+- **Datas:** o formato mudou de `DD/MM/AAAA` para `AAAA-MM-DD HH:MM`
+  (ex: `2026-11-30 23:59`). O pipeline aceita os dois formatos e
+  descarta a hora. Vencimentos válidos vão de 27/10/2026 a
+  30/12/2026 (419 em novembro, 5 em outubro, 5 em dezembro).
+  **117 OS não têm data de vencimento** (`-` no arquivo).
+- **Horas estimadas:** **373 OS não têm horas estimadas** (`-`).
+  O total de 357,02 h soma só as 173 OS que têm o valor. No
+  pipeline, `-` vira 0,0 e entra na validação como `sem_horas_estimadas`.
+- **Horas apontadas:** **96 OS não têm horas apontadas** (`-`): as 93
+  em aberto, as 2 em espera e 1 em progresso. Toda OS concluída tem
+  horas apontadas.
+- **Ativo:** **140 OS não informam o ativo** (`-`). Na modelagem,
+  `-` aparece como uma linha de `dim_ativo` com 140 OS; o maior
+  ativo de verdade é o Túnel de Congelamento Hambúrguer (43 OS).
+- **Responsável:** 36 OS sem responsável (`-`), contra 6 na v1.0.
+- **Categorias:** 22 categorias distintas (eram 17). 99 OS têm mais
+  de uma categoria (98 com 2 e 1 com 3), por isso a tabela explodida
+  tem 646 linhas.
 
 ## Nota de anonimização
 
@@ -144,9 +171,10 @@ Os dados reais (nomes de técnicos e da empresa) **não** estão neste
 repositório. A amostra pública foi anonimizada assim:
 
 - Cada nome de responsável foi substituído por um código consistente,
-  por frequência de aparição individual (incluindo OS com mais de um
-  responsável): o mais frequente virou `Tecnico_01`, o segundo
-  `Tecnico_02`, e assim por diante, até `Tecnico_18`.
+  em ordem alfabética: o primeiro nome na ordem alfabética virou
+  `Tecnico_01`, o segundo `Tecnico_02`, e assim por diante, até
+  `Tecnico_20`. (Na v1.0 a ordem era por frequência; na v1.1 mudou
+  para alfabética, para o código não depender do tamanho da amostra.)
 - Rótulos de equipe no campo Responsáveis receberam o mesmo tratamento.
 - Dois títulos continham prenomes e foram anonimizados da mesma forma.
 - `-` em Responsáveis continua como dado ausente.

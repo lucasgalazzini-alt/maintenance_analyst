@@ -18,8 +18,8 @@ same rules.
 
 - Source: Tractian (work order export)
 - Original format: `.txt`, UTF-16, TAB-separated
-- Public sample period: November 1–7, 2026
-- Public sample: 170 work orders
+- Public sample period: November 2026 (`NOVEMBRO.csv` export)
+- Public sample: 546 work orders
 - Columns: ID, Title, Status, Asset, Location, Technicians, Category,
   Due Date, Total Estimated Hours, Total Recorded Hours
 
@@ -118,32 +118,63 @@ anything: `kpis_amostra.json`, `os_limpo_amostra.csv` and
 Full dictionary in [docs/dicionario-dados.md](docs/dicionario-dados.md)
 (in Portuguese).
 
-## Validated KPIs (sample, November 1–7, 2026)
+## Validated KPIs (sample, November 2026)
 
 | KPI | Value |
 |---|---|
-| Total work orders | 170 |
-| Completed | 136 (80.0%) |
-| Open | 31 (18.2%) |
-| On hold | 2 (1.2%) |
-| In progress | 1 (0.6%) |
-| Estimated hours | 339.63 h |
-| Recorded hours | 303.90 h |
+| Total work orders | 546 |
+| Completed | 446 (81.7%) |
+| Open | 93 (17.0%) |
+| On hold | 2 (0.4%) |
+| In progress | 5 (0.9%) |
+| Estimated hours | 357.02 h |
+| Recorded hours | 1025.79 h |
 
 Validation: the same totals come out of the pipeline with the real
 file and with the anonymized sample. The tests in
 `tests/test_pipeline.py` check the total, duplicates, dates, hours,
 completion rate and anonymization.
 
+## What changed in the new sample (v1.1)
+
+v1.0 used November 1–7 (170 work orders). v1.1 uses the full
+November export (546 work orders). The new file is not just the old
+sample made bigger: 8 work orders from v1.0 are no longer in the
+export, and Tractian changed a few things in the format. None of
+that is hidden — it is all counted in the `kpis.json` validation:
+
+- **Dates:** the format changed from `DD/MM/YYYY` to
+  `YYYY-MM-DD HH:MM` (e.g. `2026-11-30 23:59`). The pipeline accepts
+  both formats and drops the time. Valid due dates run from
+  2026-10-27 to 2026-12-30 (419 in November, 5 in October, 5 in
+  December). **117 work orders have no due date** (`-` in the file).
+- **Estimated hours:** **373 work orders have no estimated hours**
+  (`-`). The 357.02 h total sums only the 173 that have a value.
+  In the pipeline, `-` becomes 0.0 and is counted as
+  `sem_horas_estimadas`.
+- **Recorded hours:** **96 work orders have no recorded hours**
+  (`-`): the 93 open ones, the 2 on hold and 1 in progress. Every
+  completed work order has recorded hours.
+- **Asset:** **140 work orders report no asset** (`-`). In the
+  dimensional model, `-` appears as one `dim_ativo` row with 140
+  work orders; the largest real asset is the Hamburger Freezing
+  Tunnel (43 work orders).
+- **Technician:** 36 work orders have no technician (`-`), up from 6 in v1.0.
+- **Categories:** 22 distinct categories (was 17). 99 work orders
+  have more than one category (98 with 2 and 1 with 3), so the
+  exploded table has 646 rows.
+
 ## Anonymization note
 
 The real data (technician names and the company name) are **not** in
 this repository. The public sample was anonymized as follows:
 
-- Each technician name was replaced by a consistent code, ranked by
-  individual frequency (including work orders with more than one
-  technician): the most frequent became `Tecnico_01`, the second
-  `Tecnico_02`, and so on, up to `Tecnico_18`.
+- Each technician name was replaced by a consistent code, in
+  alphabetical order: the first name alphabetically became
+  `Tecnico_01`, the second `Tecnico_02`, and so on, up to
+  `Tecnico_20`. (In v1.0 the order was by frequency; in v1.1 it
+  changed to alphabetical, so the code does not depend on the
+  sample size.)
 - Team labels in the Technicians field received the same treatment.
 - Two titles contained first names and were anonymized the same way.
 - `-` in Technicians stays as missing data.

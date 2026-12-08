@@ -20,8 +20,11 @@ O export do Tractian vem assim:
 - Separado por **TAB**, não por vírgula. Por isso a extensão é `.txt`.
 - Horas em texto `HH:MM:SS`, tipo `07:00:00`. Para somar horas, precisamos
   converter para número decimal: `7.0`.
-- Data em texto `DD/MM/AAAA`, tipo `07/11/2026`. Para filtrar por período,
-  precisamos converter para data de verdade.
+- Data em texto. No export antigo era `DD/MM/AAAA`, tipo `07/11/2026`.
+  No export de novembro vem `AAAA-MM-DD HH:MM`, tipo `2026-11-30 23:59`.
+  O pipeline aceita os dois e descarta a hora. E 117 OS não têm data
+  de vencimento (`-`): a data vira vazia e entra na validação, não
+  some escondida.
 - Categoria com vários valores no mesmo campo, separados por vírgula.
   Ex: `Ajuste Técnico / Regulagem, Apoio à Produção`.
   Se contar assim, essa OS conta 1 vez para uma categoria só, e o total
@@ -45,14 +48,19 @@ O export do Tractian vem assim:
 
 Depois de rodar, compare com o que você já sabe do dashboard:
 
-- Total de OS: **170**
-- Concluídas: **136 (80,0%)**
-- Horas estimadas: **339,63h**
-- Horas apontadas: **303,9h**
+- Total de OS: **546**
+- Concluídas: **446 (81,7%)**
+- Horas estimadas: **357,02h**
+- Horas apontadas: **1025,79h**
 
 Se esses 4 números baterem, o pipeline está lendo os mesmos dados que
 você tratava manualmente. Se não bater, a gente investiga a diferença
 juntos — isso também é engenharia de dados.
+
+Repare que os totais de horas precisam de contexto: 373 OS não têm
+horas estimadas (`-`) e 96 não têm horas apontadas (`-`). O total
+soma 0,0 para essas linhas, e a validação no `kpis.json` conta
+quantas são. Um total sem essa contagem esconderia dado ausente.
 
 ## 5. Exercício para você
 

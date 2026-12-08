@@ -145,7 +145,7 @@ def main() -> None:
     })
 
     # Int64 (com I maiúsculo) é inteiro que aceita vazio (None).
-    # Sem isso, as 6 OS sem responsável fariam a coluna virar decimal (13.0).
+    # Sem isso, as 36 OS sem responsável fariam a coluna virar decimal (13.0).
     fct["tecnico_id"] = fct["tecnico_id"].astype("Int64")
     fct["data_id"] = fct["data_id"].astype("Int64")
     fct["ativo_id"] = fct["ativo_id"].astype("Int64")

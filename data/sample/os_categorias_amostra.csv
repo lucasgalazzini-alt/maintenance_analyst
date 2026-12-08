@@ -1,5 +1,460 @@
 ID,categoria
+48517,Preventiva Refrigeração
+48516,Ajuste Técnico / Regulagem
+48515,Emergencial Elétrica
+48514,Emergencial Elétrica
+48513,Predial
+48512,Emergencial Mecânica
+48511,Inspeção Mecânica
+48510,Inspeção Mecânica
+48509,Corretiva Planejada Mecânica
+48508,Preventiva Mecânica
+48508,Inspeção Mecânica
+48507,Corretiva Planejada Mecânica
+48506,Predial
+48505,Melhoria Contínua
+48505,Apoio à Produção
+48504,Ajuste Técnico / Regulagem
+48503,Preventiva Mecânica
+48503,Inspeção Mecânica
+48502,Ajuste Técnico / Regulagem
+48502,Emergencial Mecânica
+48501,Preditiva Elétrica
+48500,Preventiva Elétrica
+48499,Preventiva Elétrica
+48498,Preventiva Elétrica
+48497,Preventiva Refrigeração
+48496,Ajuste Técnico / Regulagem
+48496,Apoio à Produção
+48495,Preventiva Mecânica
+48495,Corretiva Planejada Mecânica
+48494,Preditiva Elétrica
+48494,Emergencial Mecânica
+48493,Ajuste Técnico / Regulagem
+48493,Apoio à Produção
+48492,Corretiva Planejada Mecânica
+48491,Corretiva Planejada Mecânica
+48490,Corretiva Planejada Mecânica
+48490,Melhoria Contínua
+48489,Corretiva Planejada Mecânica
+48488,Corretiva Planejada Mecânica
+48487,Corretiva Planejada Mecânica
+48486,Corretiva Planejada Mecânica
+48485,Lubrificação
+48484,Inspeção Mecânica
+48484,Lubrificação
+48483,Inspeção Mecânica
+48482,Preventiva Refrigeração
+48481,Apoio à Produção
+48481,Inspeção Elétrica
+48480,Apoio à Produção
+48479,Caldeiraria
+48478,Preditiva Elétrica
+48478,Preventiva Elétrica
+48477,Corretiva Planejada Elétrica
+48476,Preventiva Mecânica
+48475,Preventiva Refrigeração
+48474,Emergencial Mecânica
+48473,Apoio à Produção
+48473,Inspeção Elétrica
+48472,Emergencial Elétrica
+48471,Emergencial Elétrica
+48470,Emergencial Elétrica
+48469,Ajuste Técnico / Regulagem
+48468,Emergencial Mecânica
+48467,Ajuste Técnico / Regulagem
+48466,Emergencial Mecânica
+48466,Emergencial Elétrica
+48465,Emergencial Mecânica
+48464,Predial
+48463,Emergencial Elétrica
+48463,Apoio a Manutenção
+48462,Apoio à Produção
+48462,Ajuste Técnico / Regulagem
+48461,Emergencial Mecânica
+48460,Apoio à Produção
+48459,Emergencial Mecânica
+48458,Emergencial Elétrica
+48457,Corretiva Planejada Elétrica
+48456,Preventiva Elétrica
+48455,Preventiva Refrigeração
+48454,Apoio à Produção
+48454,Inspeção Elétrica
+48453,Emergencial Mecânica
+48453,Inspeção Elétrica
+48452,Melhoria Contínua
+48451,Ajuste Técnico / Regulagem
+48451,Inspeção Elétrica
+48450,Apoio à Produção
+48449,Emergencial Mecânica
+48448,Predial
+48447,Predial
+48446,Emergencial Elétrica
+48445,Emergencial Elétrica
+48445,Emergencial Mecânica
+48444,Emergencial Mecânica
+48443,Emergencial Elétrica
+48442,Emergencial Elétrica
+48441,Emergencial Mecânica
+48439,Preditiva Elétrica
+48439,Preventiva Elétrica
+48440,Preditiva Elétrica
+48440,Preventiva Elétrica
+48438,Preditiva Elétrica
+48438,Preventiva Elétrica
+48437,Preventiva Refrigeração
+48436,Preventiva Refrigeração
+48435,Apoio à Produção
+48434,Ajuste Técnico / Regulagem
+48434,Apoio à Produção
+48433,Ajuste Técnico / Regulagem
+48432,Ajuste Técnico / Regulagem
+48431,Apoio à Produção
+48431,Inspeção Mecânica
+48430,Predial
+48429,Melhoria Contínua
+48428,Corretiva Planejada Elétrica
+48427,Preventiva Refrigeração
+48426,Corretiva Planejada Mecânica
+48425,Ajuste Técnico / Regulagem
+48424,Emergencial Elétrica
+48423,Corretiva Planejada Mecânica
+48422,Apoio à Produção
+48422,Inspeção Elétrica
+48421,Emergencial Elétrica
+48420,Corretiva Planejada Elétrica
+48419,Emergencial Mecânica
+48418,Corretiva Planejada Mecânica
+48417,Corretiva Planejada Mecânica
+48416,Corretiva Planejada Mecânica
+48415,Apoio à Produção
+48415,Ajuste Técnico / Regulagem
+48414,Apoio à Produção
+48414,Ajuste Técnico / Regulagem
+48413,Apoio à Produção
+48413,Ajuste Técnico / Regulagem
+48412,Apoio à Produção
+48412,Ajuste Técnico / Regulagem
+48411,Ajuste Técnico / Regulagem
+48411,Apoio à Produção
+48410,Apoio à Produção
+48410,Ajuste Técnico / Regulagem
+48409,Predial
+48408,Inspeção Mecânica
+48407,Corretiva Planejada Elétrica
+48406,Corretiva Planejada Elétrica
+48405,Corretiva Planejada Elétrica
+48404,Preventiva Mecânica
+48404,Preventiva Refrigeração
+48403,Inspeção Mecânica
+48402,Corretiva Planejada Elétrica
+48402,Corretiva Planejada Mecânica
+48401,Preventiva Elétrica
+48400,Preventiva Elétrica
+48398,Preventiva Elétrica
+48399,Preventiva Refrigeração
+48397,Corretiva Planejada Mecânica
+48396,Corretiva Planejada Mecânica
+48393,Corretiva Planejada Mecânica
+48392,Corretiva Planejada Mecânica
+48391,Corretiva Planejada Mecânica
+48390,Corretiva Planejada Mecânica
+48387,Corretiva Planejada Mecânica
+48386,Corretiva Planejada Mecânica
+48385,Corretiva Planejada Mecânica
+48384,Corretiva Planejada Mecânica
+48383,Corretiva Planejada Mecânica
+48381,Melhoria Contínua
+48380,Corretiva Planejada Mecânica
+48379,Preventiva Elétrica
+48378,Preventiva Refrigeração
+48377,Inspeção Mecânica
+48376,Corretiva Planejada Mecânica
+48375,Corretiva Planejada Mecânica
+48374,Corretiva Planejada Mecânica
+48373,Corretiva Planejada Elétrica
+48372,Inspeção Elétrica
+48371,Inspeção Elétrica
+48370,Inspeção Elétrica
+48369,Inspeção Mecânica
+48368,Inspeção Mecânica
+48367,Inspeção Elétrica
+48366,Preventiva Refrigeração
+48365,Apoio à Produção
+48365,Inspeção Elétrica
+48364,Inspeção Mecânica
+48363,Ajuste Técnico / Regulagem
+48362,Emergencial Mecânica
+48360,Lubrificação
+48359,Predial
+48358,Predial
+48361,Emergencial Mecânica
+48357,Ajuste Técnico / Regulagem
+48356,Apoio à Produção
+48355,Ajuste Técnico / Regulagem
+48354,Corretiva Planejada Mecânica
+48353,Corretiva Planejada Mecânica
+48352,Ajuste Técnico / Regulagem
+48352,Preventiva Mecânica
+48351,Melhoria Contínua
+48350,Inspeção Mecânica
+48350,Lubrificação
+48349,Inspeção Mecânica
+48349,Lubrificação
+48348,Corretiva Planejada Mecânica
+48347,Emergencial Mecânica
+48346,Corretiva Planejada Elétrica
+48345,Preventiva Mecânica
+48344,Emergencial Mecânica
+48343,Emergencial Mecânica
+48342,Preventiva Refrigeração
+48341,Apoio à Produção
+48341,Inspeção Elétrica
+48340,Apoio à Produção
+48340,Inspeção Mecânica
+48339,Inspeção Refrigeração
+48338,Apoio à Produção
+48337,Ajuste Técnico / Regulagem
+48336,Ajuste Técnico / Regulagem
+48336,Apoio à Produção
+48335,Ajuste Técnico / Regulagem
+48335,Apoio à Produção
+48333,Preventiva Elétrica
+48334,Preventiva Elétrica
+48332,Melhoria Contínua
+48331,Ajuste Técnico / Regulagem
+48330,Emergencial Mecânica
+48329,Corretiva Planejada Elétrica
+48328,Preventiva Mecânica
+48327,Ajuste Técnico / Regulagem
+48326,Corretiva Planejada Elétrica
+48325,Ajuste Técnico / Regulagem
+48324,Apoio à Produção
+48324,Ajuste Técnico / Regulagem
+48323,Preventiva Refrigeração
+48322,Apoio à Produção
+48322,Inspeção Elétrica
+48321,Apoio à Produção
+48321,Inspeção Mecânica
+48320,Ajuste Técnico / Regulagem
+48319,Corretiva Planejada Elétrica
+48319,Corretiva Planejada Mecânica
+48318,Ajuste Técnico / Regulagem
+48318,Apoio à Produção
+48317,Falha de Processo
+48317,Corretiva Planejada Mecânica
+48316,Caldeiraria
+48315,Emergencial Elétrica
+48314,Apoio à Produção
+48314,Ajuste Técnico / Regulagem
+48313,Apoio à Produção
+48312,Apoio à Produção
+48311,Ajuste Técnico / Regulagem
+48311,Apoio à Produção
+48310,Emergencial Elétrica
+48309,Emergencial Mecânica
+48308,Emergencial Mecânica
+48307,Emergencial Mecânica
+48306,Corretiva Planejada Elétrica
+48305,Elétrica Predial
+48304,Preventiva Mecânica
+48303,Preventiva Refrigeração
+48302,Apoio à Produção
+48302,Inspeção Elétrica
+48301,Corretiva Planejada Elétrica
+48300,Corretiva Planejada Refrigeração
+48300,Corretiva Planejada Mecânica
+48299,Corretiva Planejada Elétrica
+48298,Apoio a Manutenção
+48298,Corretiva Planejada Mecânica
+48297,Preventiva Mecânica
+48291,Apoio à Produção
+48291,Ajuste Técnico / Regulagem
+48290,Corretiva Planejada Mecânica
+48294,Apoio à Produção
+48294,Ajuste Técnico / Regulagem
+48293,Apoio à Produção
+48293,Ajuste Técnico / Regulagem
+48292,Apoio à Produção
+48295,Apoio à Produção
+48296,Apoio à Produção
+48296,Ajuste Técnico / Regulagem
+48289,Corretiva Planejada Elétrica
+48288,Preventiva Elétrica
+48286,Preventiva Elétrica
+48287,Preventiva Elétrica
+48285,Preventiva Refrigeração
+48284,Inspeção Mecânica
+48284,Lubrificação
+48283,Inspeção Mecânica
+48283,Lubrificação
+48282,Preditiva Elétrica
+48281,Corretiva Planejada Elétrica
+48280,Lubrificação
+48279,Preventiva Mecânica
+48278,Preventiva Elétrica
+48277,Corretiva Planejada Elétrica
+48276,Corretiva Planejada Elétrica
+48275,Apoio à Produção
+48274,Preventiva Elétrica
+48274,Preventiva Mecânica
+48273,Preventiva Mecânica
+48272,Preventiva Mecânica
+48272,Preventiva Elétrica
+48271,Corretiva Planejada Mecânica
+48270,Inspeção Elétrica
+48269,Preventiva Mecânica
+48267,Inspeção Mecânica
+48268,Inspeção Elétrica
+48265,Preditiva Elétrica
+48265,Preventiva Elétrica
+48264,Preventiva Mecânica
+48266,Preventiva Mecânica
+48263,Preventiva Mecânica
+48262,Preventiva Mecânica
+48261,Preventiva Mecânica
+48260,Preventiva Mecânica
+48259,Preventiva Mecânica
+48258,Apoio à Produção
+48257,Ajuste Técnico / Regulagem
+48256,Ajuste Técnico / Regulagem
+48255,Preventiva Refrigeração
+48254,Apoio à Produção
+48254,Inspeção Elétrica
+48253,Apoio à Produção
+48253,Inspeção Mecânica
+48252,Emergencial Mecânica
+48252,Emergencial Elétrica
+48251,Inspeção Elétrica
+48250,Predial
+48249,Inspeção Mecânica
+48248,Preditiva Elétrica
+48247,Apoio à Produção
+48246,Inspeção Elétrica
+48245,Ajuste Técnico / Regulagem
+48245,Corretiva Planejada Mecânica
+48244,Emergencial Mecânica
+48244,Emergencial Elétrica
+48243,Inspeção Mecânica
+48242,Corretiva Planejada Elétrica
+48240,Preventiva Refrigeração
+48241,Preventiva Mecânica
+48239,Corretiva Planejada Elétrica
+48238,Corretiva Planejada Elétrica
+48237,Preventiva Refrigeração
+48236,Ajuste Técnico / Regulagem
+48236,Apoio à Produção
+48235,Ajuste Técnico / Regulagem
+48234,Ajuste Técnico / Regulagem
+48233,Apoio à Produção
+48232,Apoio à Produção
+48232,Inspeção Elétrica
+48231,Apoio a Manutenção
+48230,Apoio a Manutenção
+48229,Corretiva Planejada Elétrica
+48228,Ajuste Técnico / Regulagem
+48227,Corretiva Planejada Mecânica
+48226,Emergencial Mecânica
+48225,Emergencial Mecânica
+48223,Apoio à Produção
+48223,Inspeção Mecânica
+48224,Emergencial Mecânica
+48222,Apoio a Manutenção
+48221,Preventiva Mecânica
+48220,Preventiva Refrigeração
+48219,Emergencial Elétrica
+48219,Emergencial Mecânica
+48218,Preventiva Refrigeração
+48217,Apoio à Produção
+48216,Emergencial Mecânica
+48215,Apoio à Produção
+48214,Emergencial Mecânica
+48213,Apoio à Produção
+48213,Apoio a Manutenção
+48212,Apoio a Manutenção
+48211,Apoio à Produção
+48210,Inspeção Mecânica
+48209,Apoio à Produção
+48209,Apoio a Manutenção
+48208,Emergencial Mecânica
+48207,Ajuste Técnico / Regulagem
+48206,Apoio à Produção
+48206,Inspeção Mecânica
+48205,Apoio à Produção
+48205,Inspeção Elétrica
+48204,Caldeiraria
+48203,Emergencial Mecânica
+48202,Ajuste Técnico / Regulagem
+48201,Emergencial Mecânica
+48200,Corretiva Planejada Mecânica
+48199,Emergencial Mecânica
+48198,Ajuste Técnico / Regulagem
+48197,Corretiva Planejada Mecânica
+48195,Emergencial Mecânica
+48196,Ajuste Técnico / Regulagem
+48194,Predial
+48193,Corretiva Planejada Mecânica
+48192,Inspeção Mecânica
+48190,Inspeção Mecânica
+48190,Lubrificação
+48189,Ajuste Técnico / Regulagem
+48188,Emergencial Mecânica
+48187,Preventiva Refrigeração
+48186,Corretiva Planejada Elétrica
+48185,Preventiva Mecânica
+48185,Ajuste Técnico / Regulagem
+48184,Preventiva Mecânica
+48183,Inspeção Mecânica
+48182,Apoio à Produção
+48181,Preventiva Refrigeração
+48180,Preventiva Elétrica
+48179,Preventiva Elétrica
+48178,Corretiva Planejada Elétrica
+48177,Inspeção Elétrica
+48176,Corretiva Planejada Elétrica
+48175,Corretiva Planejada Elétrica
+48174,Ajuste Técnico / Regulagem
+48173,Apoio à Produção
+48172,Preventiva Refrigeração
+48171,Ajuste Técnico / Regulagem
+48170,Caldeiraria
+48169,Corretiva Planejada Mecânica
+48168,Ajuste Técnico / Regulagem
+48167,Apoio à Produção
+48166,Caldeiraria
+48165,Inspeção Mecânica
+48164,Ajuste Técnico / Regulagem
+48163,Ajuste Técnico / Regulagem
+48163,Apoio à Produção
+48162,Apoio a Manutenção
+48161,Apoio a Manutenção
+48160,Corretiva Planejada Mecânica
+48159,Ajuste Técnico / Regulagem
+48158,Ajuste Técnico / Regulagem
 48157,Corretiva Planejada Elétrica
+48156,Preventiva Refrigeração
+48155,Apoio a Manutenção
+48154,Preventiva Refrigeração
+48153,Inspeção Elétrica
+48150,Preventiva Elétrica
+48149,Preventiva Refrigeração
+48148,Emergencial Mecânica
+48147,Emergencial Mecânica
+48146,Preventiva Mecânica
+48145,Corretiva Planejada Mecânica
+48144,Corretiva Planejada Mecânica
+48143,Ajuste Técnico / Regulagem
+48142,Ajuste Técnico / Regulagem
+48141,Ajuste Técnico / Regulagem
+48140,Inspeção Mecânica
+48139,Preventiva Refrigeração
+48137,Corretiva Planejada Elétrica
+48136,Corretiva Planejada Elétrica
+48134,Preventiva Elétrica
+48133,Inspeção Mecânica
+48133,Lubrificação
+48132,Inspeção Mecânica
+48132,Lubrificação
 48130,Preventiva Elétrica
 48131,Preventiva Elétrica
 48128,Preventiva Elétrica
@@ -47,6 +502,7 @@ ID,categoria
 48092,Lubrificação
 48091,Melhoria Contínua
 48090,Inspeção Elétrica
+48089,Preventiva Elétrica
 48088,Corretiva Planejada Elétrica
 48086,Corretiva Planejada Mecânica
 48085,Corretiva Planejada Elétrica
@@ -55,6 +511,10 @@ ID,categoria
 48082,Corretiva Planejada Mecânica
 48081,Lubrificação
 48080,Inspeção Mecânica
+48079,Compras
+48078,Compras
+48077,Compras
+48076,Compras
 48075,Caldeiraria
 48074,Caldeiraria
 48073,Emergencial Elétrica
@@ -133,6 +593,7 @@ ID,categoria
 48005,Emergencial Elétrica
 48004,Corretiva Planejada Mecânica
 48003,Corretiva Planejada Mecânica
+48002,Emergencial Mecânica
 48001,Corretiva Planejada Mecânica
 48000,Corretiva Planejada Mecânica
 47999,Corretiva Planejada Mecânica
@@ -171,19 +632,16 @@ ID,categoria
 47969,Predial
 47968,Preventiva Mecânica
 47967,Preventiva Mecânica
+47966,Preventiva Mecânica
 47965,Emergencial Elétrica
 47964,Predial
 47962,Emergencial Elétrica
 47961,Apoio à Produção
 47960,Apoio à Produção
 47952,Apoio à Produção
+47949,Apoio à Produção
+47949,Apoio a Manutenção
 47948,Emergencial Mecânica
+47947,Preventiva Mecânica
+47947,Preventiva Elétrica
 47946,Preventiva Mecânica
-47875,Corretiva Planejada Mecânica
-47628,Caldeiraria
-47627,Caldeiraria
-47626,Caldeiraria
-46795,Caldeiraria
-46272,Caldeiraria
-46264,Caldeiraria
-46263,Caldeiraria

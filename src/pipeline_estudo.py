@@ -81,7 +81,7 @@ df = pd.read_csv(
 df.columns = [c.lstrip("\ufeff").strip() for c in df.columns]
 
 # Linha 12: mostra quantas linhas e colunas foram lidas.
-# len(df) = número de linhas. Aqui deve dar 170.
+# len(df) = número de linhas. Aqui deve dar 546.
 print(f"  Linhas lidas: {len(df)}")
 
 # Linha 13: verifica se falta alguma coluna obrigatória.
@@ -132,26 +132,41 @@ for coluna in ["Título", "Status", "Ativo", "Local", "Responsáveis", "Categori
 df.loc[df["Responsáveis"] == "-", "Responsáveis"] = ""
 
 # Linha 22: converte a data de texto para data de verdade.
-# format="%d/%m/%Y" = dia/mês/ano, como "07/11/2026".
-# errors="coerce" = data inválida vira vazio, não quebra o código.
-# .dt.date = fica só a data, sem hora.
-df["data_vencimento"] = pd.to_datetime(
+# O Tractian mudou o formato no export de novembro: antes era
+# dia/mês/ano, como "07/11/2026"; agora vem ano-mês-dia com hora,
+# como "2026-11-30 23:59". Por isso tentamos o formato antigo
+# primeiro e, para o que sobrar (exceto "-"), o formato novo.
+# format="%d/%m/%Y" = dia/mês/ano. errors="coerce" = data inválida
+# vira vazio, não quebra o código. .dt.date = fica só a data, sem hora.
+datas = pd.to_datetime(
     df["Data de Vencimento"], format="%d/%m/%Y", errors="coerce"
-).dt.date
+)
+sem_formato_antigo = datas.isna() & ~df["Data de Vencimento"].str.strip().isin(["-", ""])
+datas.loc[sem_formato_antigo] = pd.to_datetime(
+    df.loc[sem_formato_antigo, "Data de Vencimento"],
+    format="%Y-%m-%d %H:%M", errors="coerce",
+)
+df["data_vencimento"] = datas.dt.date
 
 # Linha 23: função para converter horas.
 # Ela recebe um texto tipo "07:30:00" e devolve 7.5.
 # def = define uma função. O nome dela é horas_para_decimal.
 def horas_para_decimal(texto):
-    # Se estiver vazio, devolve 0.0.
-    if texto is None or str(texto).strip() == "":
+    # Se estiver vazio ou for "-" (hora ausente no Tractian), devolve 0.0.
+    # Na amostra nova, 373 OS não têm horas estimadas ("-") e 96 não
+    # têm horas apontadas — sem este tratamento o int("-") quebraria.
+    if texto is None or str(texto).strip() in ("", "-"):
         return 0.0
     # Separa por ":" -> ["07", "30", "00"].
     partes = str(texto).strip().split(":")
     # Pega horas, minutos e segundos. Se faltar, usa 0.
-    horas = int(partes[0])
-    minutos = int(partes[1]) if len(partes) > 1 else 0
-    segundos = int(partes[2]) if len(partes) > 2 else 0
+    # Se o texto não for hora válida, devolve 0.0 em vez de quebrar.
+    try:
+        horas = int(partes[0])
+        minutos = int(partes[1]) if len(partes) > 1 else 0
+        segundos = int(partes[2]) if len(partes) > 2 else 0
+    except ValueError:
+        return 0.0
     # Converte tudo para horas: minutos / 60, segundos / 3600.
     return round(horas + minutos / 60 + segundos / 3600, 4)
 
@@ -206,14 +221,14 @@ horas_estimadas_total = round(float(df["horas_estimadas"].sum()), 2)
 horas_apontadas_total = round(float(df["horas_apontadas"].sum()), 2)
 
 # Linha 34: mostra os 4 números principais no terminal.
-# É a conferência: tem que dar 170, 136, 339.63 e 303.9.
+# É a conferência: tem que dar 546, 446, 357.02 e 1025.79.
 print(f"  Total OS: {total_os}")
 print(f"  Concluídas: {concluidas} ({taxa_conclusao}%)")
 print(f"  Horas estimadas: {horas_estimadas_total}h")
 print(f"  Horas apontadas: {horas_apontadas_total}h")
 
 # Linha 35: monta um dicionário com os KPIs.
-# Dicionário é um conjunto de chave: valor, tipo {"total": 170}.
+# Dicionário é um conjunto de chave: valor, tipo {"total": 546}.
 kpis = {
     "total_os": total_os,
     "concluidas": concluidas,
