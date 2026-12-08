@@ -13,9 +13,13 @@ Tractian (export .txt)
   → Dashboard / SQL (consumo)
 ```
 
-O dashboard HTML (PCM PRO v5.0) hoje ainda é alimentado por upload
-manual de `.xlsx`. Ligar o JSON do pipeline ao dashboard é um próximo
-passo, não desta versão.
+O dashboard HTML (PCM PRO v5.0) está em `dashboard/` e, desde a
+v2.0, abre já carregando a amostra anonimizada de novembro (546 OS),
+sem upload manual de `.xlsx`. O upload continua funcionando para
+outros arquivos. As horas do período na amostra são 406 h (21 dias
+úteis × 19h20, produção de segunda a sexta; no sábado só a
+manutenção trabalha) e as OS sem ativo aparecem como "Sem ativo",
+fora dos rankings de ativos críticos.
 
 ## Decisões
 
@@ -93,7 +97,8 @@ e está registrada como limitação, não escondida.
 ## Limitações conhecidas
 
 1. **MTBF, MTTR e disponibilidade não são calculados aqui ainda.**
-   Eles dependem de "horas do período" (padrão 95 h no dashboard) e
+   Eles dependem de "horas do período" (406 h na amostra de
+   novembro, na v2.0 — era 95 h na amostra de 1 a 7 de novembro) e
    da regra "só paradas emergenciais contam para disponibilidade".
    Esses dois parâmetros são digitados na tela e não estão no arquivo.
 2. **Horas por técnico são aproximadas** (ver decisão 8).
@@ -119,6 +124,20 @@ quebra de linha dentro de aspas no arquivo bruto. Por isso o arquivo
 não pode ser lido com split de linhas: é preciso usar o módulo
 `csv` com `delimiter="\t"`, que respeita as aspas. O pandas já faz
 isso. O teste 6b cobre esse caso.
+
+### O que mudou na v2.0 (dashboard, novembro, 546 OS)
+
+- O dashboard (PCM PRO v5.0) foi publicado em `dashboard/` e abre
+  já com a amostra de 546 OS, sem upload. É a mesma amostra da v1.1
+  — nada foi duplicado: os 170 OS da v1.0 não estão mais na árvore
+  atual, só como referência histórica.
+- Horas do período: 406 h (21 dias úteis × 19h20; produção de
+  segunda a sexta, sábado só manutenção). Com 95 h, a utilização
+  do Tecnico_02 passava de 100% (181,1%); com 406 h fica 42,4%.
+- As 140 OS sem ativo aparecem como "Sem ativo", fora dos rankings
+  de ativos críticos, mas contadas nos totais.
+- O dashboard está publicado no GitHub Pages em
+  https://lucasgalazzini-alt.github.io/maintenance_analyst/dashboard/
 
 ### O que mudou na v1.1 (novembro inteiro, 546 OS)
 

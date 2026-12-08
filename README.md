@@ -80,6 +80,11 @@ nada: `kpis_amostra.json`, `os_limpo_amostra.csv` e
 ├── LICENSE
 ├── README.md / README_EN.md
 ├── requirements.txt
+├── dashboard/  # dashboard HTML (v2) — abre com a amostra, GitHub Pages
+│   ├── index.html
+│   ├── chart.js
+│   ├── chartjs-plugin-datalabels.js
+│   └── xlsx.full.min.js
 ├── data/
 │   ├── raw/        # arquivo real do Tractian — NÃO versionado
 │   ├── processed/  # saída do pipeline com dados reais — NÃO versionado
@@ -138,6 +143,27 @@ com a amostra anonimizada. Os testes em `tests/test_pipeline.py`
 conferem total, duplicatas, datas, horas, taxa de conclusão e
 anonimização.
 
+## Dashboard (v2) — ao vivo, com a amostra
+
+**[Abrir o dashboard](https://lucasgalazzini-alt.github.io/maintenance_analyst/dashboard/)**
+
+O dashboard (PCM PRO v5.0) está em `dashboard/` e abre já carregando
+a amostra anonimizada de novembro, sem precisar de upload:
+
+- 546 OS, 446 concluídas (81,7%)
+- Horas do período: **406 h** — 21 dias úteis em novembro × 19h20 por
+  dia (a empresa trabalha das 05:00 às 00:20, produção de segunda a
+  sexta; no sábado só trabalha a manutenção)
+- Tecnico_02: 172,07 h / 105 OS, utilização **42,4%**
+- Túnel de Congelamento Hambúrguer: MTBF 76,1 h, disponibilidade
+  93,7%
+- As 140 OS sem ativo aparecem como **"Sem ativo"**, fora dos
+  rankings de ativos críticos, mas contadas nos totais
+
+O botão **CARREGAR EXCEL** continua funcionando: dá para subir um
+`.xlsx` com as mesmas colunas e ver os KPIs dele. Só a amostra
+anonimizada está publicada aqui — nenhum dado real.
+
 ## O que a amostra nova tem de diferente (v1.1)
 
 A v1.0 usava 1 a 7 de novembro (170 OS). A v1.1 usa o export de
@@ -190,7 +216,9 @@ repositório. A amostra pública foi anonimizada assim:
   explodida; na contagem por categoria principal, só na primeira)
 - [ ] Calcular MTBF, MTTR e disponibilidade a partir das paradas
   emergenciais, com a mesma regra do dashboard
-- [ ] Alimentar o dashboard com o JSON gerado pelo pipeline
+- [x] Dashboard com a amostra carregando sozinha (v2.0): `dashboard/`
+  abre com os 546 OS, Horas Período 406 h e "Sem ativo" fora dos
+  rankings — publicado no GitHub Pages
 - [ ] Orquestração semanal (ex: agendamento + log de execução)
 
 ## Licença
