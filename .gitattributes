@@ -1,0 +1,6 @@
+# O dashboard é uma visualização gerada/vendada, não o código principal.
+# Marca como vendored para o GitHub Linguist não contar HTML/JS do
+# dashboard nas estatísticas de linguagem — o principal do projeto
+# é o pipeline em Python (src/).
+dashboard/index.html linguist-vendored linguist-generated=true
+dashboard/*.js linguist-vendored
